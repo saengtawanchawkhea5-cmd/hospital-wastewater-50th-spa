@@ -1,0 +1,12 @@
+﻿<!DOCTYPE html>
+<html>
+<head><title>Sim</title></head>
+<body>
+<iframe id="app-frame" src="http://localhost:8088/index.html" style="width:100%;height:800px;"></iframe>
+<script>
+window.addEventListener('message', function(e) {
+    console.log('MSG:', e.data);
+});
+</script>
+</body>
+</html>

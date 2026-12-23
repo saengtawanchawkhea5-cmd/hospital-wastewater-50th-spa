@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th" class="dark">
 <head>
     <meta charset="UTF-8">
@@ -7151,6 +7151,10 @@ body.light-theme [class*="bg-slate-950"] .text-slate-400 {
                     <i class="fa-solid fa-flask-vial"></i>
                     <span>การตรวจคุณภาพน้ำ</span>
                 </a>
+                <a href="#quarterly-quality" class="nav-link" data-route="quarterly-quality" title="การส่งตัวอย่างน้ำทิ้งตรวจสอบมาตรฐานคุณภาพทุกไตรมาส (11 พารามิเตอร์ สธ.)" style="white-space: normal; line-height: 1.3;" onclick="if(window.App){window.App.navigateTo('quarterly-quality');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                    <i class="fa-solid fa-microscope shrink-0"></i>
+                    <span class="text-[12.5px] leading-snug" style="white-space: normal; overflow: visible; text-overflow: clip;">ผลตรวจคุณภาพน้ำทิ้งประจำไตรมาส</span>
+                </a>
 
                 <div class="menu-category">เครื่องจักร & ซ่อมบำรุง</div>
                 <a href="#machinery" class="nav-link" data-route="machinery" onclick="if(window.App){window.App.navigateTo('machinery');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
@@ -8526,7 +8530,7 @@ body.light-theme [class*="bg-slate-950"] .text-slate-400 {
                             </div>
                             <div class="operations-quick-pills flex items-center gap-2 flex-wrap">
                                 <span id="pill-wq-all" class="btn-action-pill border border-emerald-500/40 text-emerald-400 bg-emerald-950/40 hover:bg-emerald-900/60 transition cursor-pointer text-xs font-semibold py-1 px-3 rounded-full flex items-center gap-1.5 active">
-                                    <i class="fa-solid fa-circle-check"></i> ตรวจสอบข้อมูลทั้งหมด (<span id="wq-total-count-badge" class="font-mono font-bold">1,063</span> รายการ)
+                                    <i class="fa-solid fa-circle-check"></i> ตรวจสอบข้อมูลทั้งหมด (<span id="wq-total-count-badge" class="font-mono font-bold">0</span> รายการ)
                                 </span>
                                 <span id="pill-wq-this-year" class="btn-action-pill border border-slate-700 text-slate-300 bg-slate-900/60 hover:bg-slate-800 transition cursor-pointer text-xs font-semibold py-1 px-3 rounded-full flex items-center gap-1.5">
                                     <i class="fa-regular fa-clock"></i> ปี พ.ศ. 2569
@@ -8690,7 +8694,7 @@ body.light-theme [class*="bg-slate-950"] .text-slate-400 {
                                     <i class="fa-solid fa-microscope text-purple-400"></i>
                                     การส่งตัวอย่างน้ำทิ้งตรวจสอบมาตรฐานคุณภาพทุกไตรมาส (11 พารามิเตอร์ สธ.)
                                 </h3>
-                                <p class="text-xs text-slate-400">เกณฑ์มาตรฐานกระทรวงสาธารณสุข: pH (5.5-9) | SS (&le;50) | TDS (&le;500) | TSS (&le;30) | TKN (&le;35) | G&amp;O (&le;20) | Sulfide (&le;1) | BOD (&le;20) | COD (&le;120) | TCB (&le;1,000) | FCB (&le;400)</p>
+                                <p class="text-xs text-slate-400">เกณฑ์มาตรฐานกระทรวงสาธารณสุข: pH (5.5-9) | SS (&le;50) | TDS น้ำทิ้ง&minus;น้ำประปา (&le;500) | TSS (&le;30) | TKN (&le;35) | G&amp;O (&le;20) | Sulfide (&le;1) | BOD (&le;20) | COD (&le;120) | TCB (&le;1,000) | FCB (&le;400)</p>
                             </div>
                             <div class="flex items-center gap-2.5 flex-wrap">
                                 <button type="button" id="btn-add-quarterly-quality-auto" class="btn btn-warning bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-bold text-xs py-2.5 px-4 rounded-xl shadow-lg shadow-amber-950/30 flex items-center gap-2 transition transform hover:scale-[1.02] cursor-pointer" title="เปิดหน้าต่างจำลองและตรวจสอบผลตรวจแล็บไตรมาส (11 พารามิเตอร์) ก่อนบันทึก">
@@ -8704,23 +8708,93 @@ body.light-theme [class*="bg-slate-950"] .text-slate-400 {
                             </div>
                         </div>
 
-                        <!-- Executive Action Toolbar for Quarterly -->
-                        <div class="module-pill-toolbar mb-3.5" data-module="quarterly-quality">
-                            <button type="button" class="btn-pill-action btn-pill-refresh" onclick="window.WaterQualityModule && window.WaterQualityModule.loadData()">
-                                <i class="fa-solid fa-rotate"></i> รีเฟรช
-                            </button>
-                            <button type="button" class="btn-pill-action btn-pill-excel" onclick="window.WaterQualityModule && window.WaterQualityModule.exportQuarterlyExcel()">
-                                <i class="fa-solid fa-file-excel"></i> Excel
-                            </button>
-                            <button type="button" class="btn-pill-action btn-pill-pdf" onclick="window.WaterQualityModule && window.WaterQualityModule.exportQuarterlyPDF()">
-                                <i class="fa-solid fa-print"></i> พิมพ์ / PDF
-                            </button>
-                            <button type="button" class="btn-pill-action btn-pill-csv" onclick="window.WaterQualityModule && window.WaterQualityModule.exportQuarterlyCSV()">
-                                <i class="fa-solid fa-file-csv"></i> CSV
-                            </button>
-                            <button type="button" class="btn-pill-action btn-pill-clear" onclick="window.WaterQualityModule && window.WaterQualityModule.clearQuarterlyData()">
-                                <i class="fa-solid fa-trash-can"></i> ลบทั้งหมด
-                            </button>
+                        <!-- Executive Action Toolbar & Search Panel for Quarterly -->
+                        <div class="operations-panel mb-5">
+                            <div class="operations-header flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-slate-800">
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <button type="button" class="btn-section-back inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 hover:bg-slate-700 hover:border-purple-500/50 text-slate-200 hover:text-white text-xs font-semibold shadow-sm transition cursor-pointer" onclick="window.App ? window.App.navigateBack() : null" title="ย้อนกลับหน้าต่างก่อนหน้านี้ / หน้าหลัก">
+                                        <i class="fa-solid fa-arrow-left text-purple-400"></i>
+                                        <span>ย้อนกลับ</span>
+                                    </button>
+                                    <button type="button" class="btn-section-forward inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 hover:bg-slate-700 hover:border-purple-500/50 text-slate-200 hover:text-white text-xs font-semibold shadow-sm transition cursor-pointer" onclick="window.App ? window.App.navigateForward() : null" title="หน้าถัดไป">
+                                        <span>ถัดไป</span>
+                                        <i class="fa-solid fa-arrow-right text-purple-400"></i>
+                                    </button>
+                                    <span class="panel-badge-icon w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-400 flex items-center justify-center text-sm shadow-md">
+                                        <i class="fa-solid fa-microscope"></i>
+                                    </span>
+                                    <span class="text-sm font-bold text-white tracking-wide">ค้นหา &amp; จัดการผลตรวจประจำไตรมาส</span>
+                                    <span class="text-xs text-slate-400 hidden sm:inline">(11 พารามิเตอร์มาตรฐานกระทรวงสาธารณสุข)</span>
+                                </div>
+                                <div class="operations-quick-pills flex items-center gap-2 flex-wrap">
+                                    <span id="pill-qwq-all" class="btn-action-pill border border-purple-500/40 text-purple-300 bg-purple-950/40 hover:bg-purple-900/60 transition cursor-pointer text-xs font-semibold py-1 px-3 rounded-full flex items-center gap-1.5 active" onclick="window.WaterQualityModule && window.WaterQualityModule.resetQuarterlyFilters(false)">
+                                        <i class="fa-solid fa-circle-check"></i> ผลตรวจไตรมาสทั้งหมด (<span id="qwq-total-count-badge" class="font-mono font-bold">0</span> ครั้ง)
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between flex-wrap gap-2.5 my-3.5 pt-1">
+                                <div class="module-pill-toolbar" data-module="quarterly-quality">
+                                    <button type="button" class="btn-pill-action btn-pill-refresh" onclick="window.WaterQualityModule && window.WaterQualityModule.loadData()">
+                                        <i class="fa-solid fa-rotate"></i> รีเฟรช
+                                    </button>
+                                    <button type="button" class="btn-pill-action btn-pill-preview" onclick="window.App && window.App.handleModuleAction('preview', 'quarterly-quality')">
+                                        <i class="fa-solid fa-eye"></i> ดูตัวอย่าง
+                                    </button>
+                                    <button type="button" class="btn-pill-action btn-pill-excel" onclick="window.WaterQualityModule && window.WaterQualityModule.exportQuarterlyExcel()">
+                                        <i class="fa-solid fa-file-excel"></i> Excel
+                                    </button>
+                                    <button type="button" class="btn-pill-action btn-pill-pdf" onclick="window.App && window.App.handleModuleAction('pdf', 'quarterly-quality')">
+                                        <i class="fa-solid fa-print"></i> พิมพ์ / PDF
+                                    </button>
+                                    <button type="button" class="btn-pill-action btn-pill-csv" onclick="window.WaterQualityModule && window.WaterQualityModule.exportQuarterlyCSV()">
+                                        <i class="fa-solid fa-file-csv"></i> CSV
+                                    </button>
+                                    <button type="button" class="btn-pill-action btn-pill-clear" onclick="window.WaterQualityModule && window.WaterQualityModule.clearQuarterlyData()">
+                                        <i class="fa-solid fa-trash-can"></i> ลบทั้งหมด
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="operations-filter-controls grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 pt-2 border-t border-slate-800/80 items-end">
+                                <div class="lg:col-span-2">
+                                    <label class="text-[11px] text-slate-400 font-medium block mb-1">ค้นหาผลตรวจไตรมาส:</label>
+                                    <div class="search-input-group relative">
+                                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                                        <input type="text" id="filter-qwq-search" class="form-control text-xs w-full bg-[#0a1120] border border-slate-800 focus:border-purple-500 rounded-lg py-2 pl-8 pr-3 text-white" placeholder="ค้นหาจุดเก็บตัวอย่าง, วันที่, ผู้ตรวจสอบ, หมายเหตุ...">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-[11px] text-slate-400 font-medium block mb-1">ปี พ.ศ.:</label>
+                                    <select id="filter-qwq-year" class="form-control text-xs w-full bg-[#0a1120] border border-slate-800 focus:border-purple-500 rounded-lg p-2 text-white font-mono">
+                                        <option value="all" selected>ทุกปี</option>
+                                        <option value="2569">2569</option>
+                                        <option value="2568">2568</option>
+                                        <option value="2567">2567</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[11px] text-slate-400 font-medium block mb-1">สถานะมาตรฐาน:</label>
+                                    <select id="filter-qwq-status" class="form-control text-xs w-full bg-[#0a1120] border border-slate-800 focus:border-purple-500 rounded-lg p-2 text-white">
+                                        <option value="all">ทุกสถานะ</option>
+                                        <option value="passed">ผ่านเกณฑ์มาตรฐาน</option>
+                                        <option value="failed">ไม่ผ่านเกณฑ์มาตรฐาน</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[11px] text-slate-400 font-medium block mb-1">เรียงลำดับ:</label>
+                                    <select id="filter-qwq-sort" class="form-control text-xs w-full bg-[#0a1120] border border-slate-800 focus:border-purple-500 rounded-lg p-2 text-white">
+                                        <option value="date_desc">⬇️ วันที่ล่าสุด</option>
+                                        <option value="date_asc">⬆️ วันที่เก่าสุด</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <button type="button" id="btn-qwq-reset-filter" class="btn btn-secondary text-xs w-full py-2 px-3 rounded-lg border border-slate-700 hover:border-purple-500 flex items-center justify-center gap-1.5 cursor-pointer">
+                                        <i class="fa-solid fa-filter-circle-xmark text-purple-400"></i>
+                                        <span>ล้างตัวกรอง</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="table-responsive">
@@ -10984,7 +11058,8 @@ body.light-theme [class*="bg-slate-950"] .text-slate-400 {
                         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                             <div><label class="text-xs text-slate-400">pH (5.5-9.0)</label><input type="number" step="0.01" id="qwq-form-ph" class="form-control text-xs font-mono"></div>
                             <div><label class="text-xs text-slate-400">SS (&le;50 mg/L)</label><input type="number" step="0.01" id="qwq-form-ss" class="form-control text-xs font-mono"></div>
-                            <div><label class="text-xs text-slate-400">TDS (&le;500 mg/L)</label><input type="number" step="0.01" id="qwq-form-tds" class="form-control text-xs font-mono"></div>
+                            <div><label class="text-xs text-cyan-300 font-semibold">TDS (น้ำทิ้ง &le;500 mg/L)</label><input type="number" step="0.01" id="qwq-form-tds" class="form-control text-xs font-mono" placeholder="เช่น 500"></div>
+                            <div><label class="text-xs text-sky-300 font-semibold">TDS (น้ำประปา &le;500 mg/L)</label><input type="number" step="0.01" id="qwq-form-tds-tap" class="form-control text-xs font-mono" placeholder="เช่น 150"></div>
                             <div><label class="text-xs text-slate-400">TSS (&le;30 mg/L)</label><input type="number" step="0.01" id="qwq-form-tss" class="form-control text-xs font-mono"></div>
                             <div><label class="text-xs text-slate-400">TKN (&le;35 mg/L)</label><input type="number" step="0.01" id="qwq-form-tkn" class="form-control text-xs font-mono"></div>
                             <div><label class="text-xs text-slate-400">G/O (&le;20 mg/L)</label><input type="number" step="0.01" id="qwq-form-go" class="form-control text-xs font-mono"></div>
@@ -10993,12 +11068,18 @@ body.light-theme [class*="bg-slate-950"] .text-slate-400 {
                             <div><label class="text-xs text-slate-400">COD (&le;120 mg/L)</label><input type="number" step="0.01" id="qwq-form-cod" class="form-control text-xs font-mono"></div>
                             <div><label class="text-xs text-slate-400">TCB (&le;1000 MPN)</label><input type="number" step="0.01" id="qwq-form-tcb" class="form-control text-xs font-mono"></div>
                             <div><label class="text-xs text-slate-400">FCB (&le;400 MPN)</label><input type="number" step="0.01" id="qwq-form-fcb" class="form-control text-xs font-mono"></div>
-                            <div>
-                                <label class="text-xs text-slate-400">สถานะมาตรฐาน</label>
-                                <select id="qwq-form-status" class="form-control text-xs">
-                                    <option value="ผ่านเกณฑ์มาตรฐาน">ผ่านเกณฑ์มาตรฐาน</option>
-                                    <option value="ไม่ผ่านเกณฑ์มาตรฐาน">ไม่ผ่านเกณฑ์มาตรฐาน</option>
-                                </select>
+                            <div class="col-span-2 sm:col-span-3 lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-800/80 items-end">
+                                <div id="qwq-tds-net-preview" class="p-2 rounded-lg bg-slate-950/80 border border-cyan-500/30 text-[11px] flex items-center justify-between gap-2 flex-wrap">
+                                    <span class="text-slate-300"><i class="fa-solid fa-calculator text-cyan-400 mr-1"></i>TDS สุทธิ (น้ำทิ้ง &minus; น้ำประปา): <strong id="qwq-tds-net-val" class="font-mono text-cyan-300">-</strong> mg/L</span>
+                                    <span id="qwq-tds-net-badge" class="badge badge-secondary text-[10px] py-0.5 px-2">รอระบุค่า TDS</span>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-400">สถานะมาตรฐาน (ประเมินอัตโนมัติ)</label>
+                                    <select id="qwq-form-status" class="form-control text-xs">
+                                        <option value="ผ่านเกณฑ์มาตรฐาน">ผ่านเกณฑ์มาตรฐาน</option>
+                                        <option value="ไม่ผ่านเกณฑ์มาตรฐาน">ไม่ผ่านเกณฑ์มาตรฐาน</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -14100,7 +14181,7 @@ class DataStore {
                 'chlorine', 'sediment', 'status', 'inspector', 'remarks', 'image_url', 'created_at'
             ],
             quarterly_water_quality: [
-                'id', 'sampling_date', 'sampling_point', 'ph', 'ss', 'tds', 'tss',
+                'id', 'sampling_date', 'sampling_point', 'ph', 'ss', 'tds', 'tds_tap', 'tss',
                 'tkn', 'go', 'sulfide', 'bod', 'cod', 'tcb', 'fcb', 'status',
                 'action_taken', 'lab_report_file', 'image_url', 'file_url', 'inspector', 'remarks', 'created_at'
             ],
@@ -16842,7 +16923,8 @@ class AutoGeneratorController {
                         const cod = existing ? existing.cod : generateNonRepeatingValue(62.0, 11.0, 1, null, 1.2);
                         const ss = existing ? existing.ss : generateNonRepeatingValue(18.5, 4.0, 1, null, 0.6);
                         const tss = existing ? existing.tss : generateNonRepeatingValue(13.5, 2.8, 1, null, 0.5);
-                        const tds = existing ? existing.tds : generateNonRepeatingValue(310.0, 32.0, 1, lastTds, 6.0);
+                        const tdsTap = existing && existing.tds_tap !== undefined ? existing.tds_tap : generateNonRepeatingValue(140.0, 22.0, 0, null, 4.0);
+                        const tds = existing ? existing.tds : generateNonRepeatingValue(390.0, 42.0, 0, lastTds, 6.0);
                         const tkn = existing ? existing.tkn : generateNonRepeatingValue(16.5, 3.2, 1, null, 0.5);
                         const go = existing ? existing.go : generateNonRepeatingValue(3.8, 1.2, 1, null, 0.3);
                         const sulfide = existing ? existing.sulfide : generateNonRepeatingValue(0.14, 0.05, 2, null, 0.02);
@@ -16870,6 +16952,7 @@ class AutoGeneratorController {
                             ss: ss,
                             tss: tss,
                             tds: tds,
+                            tds_tap: tdsTap,
                             tkn: tkn,
                             go: go,
                             sulfide: sulfide,
@@ -17065,16 +17148,29 @@ class AutoGeneratorController {
                                 <div class="text-[10px] text-slate-400 text-center mt-1.5 font-sans truncate">หน่วย: mg/L</div>
                             </div>
 
-                            <!-- 6. TDS -->
+                            <!-- 6. TDS (น้ำทิ้ง) -->
                             <div class="bg-slate-900/95 border border-slate-700/80 hover:border-cyan-500/60 rounded-xl p-2.5 flex flex-col justify-between shadow-sm transition">
                                 <div class="flex items-center justify-between mb-1.5">
-                                    <span class="text-xs font-bold text-cyan-400">TDS</span>
-                                    <span class="text-[10px] text-slate-400 font-sans">เกณฑ์ &le; 500</span>
+                                    <span class="text-xs font-bold text-cyan-400">TDS (น้ำทิ้ง)</span>
+                                    <span class="text-[10px] text-slate-400 font-sans">&le; 500</span>
                                 </div>
-                                <input type="number" step="1" min="0" value="${item.tds.toFixed(0)}"
+                                <input type="number" step="1" min="0" value="${Number(item.tds || 0).toFixed(0)}"
                                     class="w-full bg-[#050b18] border border-slate-700 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 rounded-lg text-center text-cyan-300 font-bold font-mono text-sm py-1.5 px-1 transition outline-none shadow-inner"
                                     onchange="window.AutoGeneratorModule.onQuarterlyFieldChange(${idx}, 'tds', this.value)"
-                                    title="ของแข็งละลายน้ำทั้งหมด (TDS) เกณฑ์มาตรฐานไม่เกิน 500 mg/L" />
+                                    title="TDS (น้ำทิ้ง ≤500 mg/L) หักลบน้ำประปาแล้วต้องไม่เกิน 500 mg/L" />
+                                <div id="auto-qwq-net-tds-${idx}" class="text-[10px] text-slate-400 text-center mt-1.5 font-sans truncate">สุทธิ: ${Math.max(0, Number(item.tds || 0) - Number(item.tds_tap || 0)).toFixed(0)} mg/L</div>
+                            </div>
+
+                            <!-- 6B. TDS (น้ำประปา) -->
+                            <div class="bg-slate-900/95 border border-slate-700/80 hover:border-sky-500/60 rounded-xl p-2.5 flex flex-col justify-between shadow-sm transition">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-xs font-bold text-sky-300">TDS (น้ำประปา)</span>
+                                    <span class="text-[10px] text-slate-400 font-sans">&le; 500</span>
+                                </div>
+                                <input type="number" step="1" min="0" value="${Number(item.tds_tap || 0).toFixed(0)}"
+                                    class="w-full bg-[#050b18] border border-slate-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 rounded-lg text-center text-sky-200 font-bold font-mono text-sm py-1.5 px-1 transition outline-none shadow-inner"
+                                    onchange="window.AutoGeneratorModule.onQuarterlyFieldChange(${idx}, 'tds_tap', this.value)"
+                                    title="TDS (น้ำประปา ≤500 mg/L) สำหรับหักลบออกจาก TDS น้ำทิ้ง" />
                                 <div class="text-[10px] text-slate-400 text-center mt-1.5 font-sans truncate">หน่วย: mg/L</div>
                             </div>
 
@@ -17295,7 +17391,10 @@ class AutoGeneratorController {
         const num = parseFloat(value);
         this.tableItems[index][field] = isNaN(num) ? 0 : num;
         const it = this.tableItems[index];
-        const pass = (it.ph >= 5.5 && it.ph <= 9.0) && (it.ss <= 50) && (it.tds <= 500) && (it.tss <= 30) && (it.tkn <= 35) && (it.go <= 20) && (it.sulfide <= 1.0) && (it.bod <= 20) && (it.cod <= 120) && (it.tcb <= 1000) && (it.fcb <= 400);
+        const netTds = Math.max(0, Number(it.tds || 0) - Number(it.tds_tap || 0));
+        const netEl = document.getElementById(`auto-qwq-net-tds-${index}`);
+        if (netEl) netEl.textContent = `สุทธิ: ${netTds.toFixed(0)} mg/L`;
+        const pass = (it.ph >= 5.5 && it.ph <= 9.0) && (it.ss <= 50) && (netTds <= 500) && (it.tss <= 30) && (it.tkn <= 35) && (it.go <= 20) && (it.sulfide <= 1.0) && (it.bod <= 20) && (it.cod <= 120) && (it.tcb <= 1000) && (it.fcb <= 400);
         it.status = pass ? 'ผ่านเกณฑ์มาตรฐาน' : 'ไม่ผ่านเกณฑ์มาตรฐาน';
     }
 
@@ -17553,11 +17652,12 @@ class AutoGeneratorController {
                     const samplingPoint = item.department || this.selectedSamplingPoint || 'จุดปลายท่อออกจากระบบบำบัดน้ำเสีย';
                     const sampleReport = (window.WaterQualityModule && typeof window.WaterQualityModule.generateSampleLabReportDataUrl === 'function')
                         ? window.WaterQualityModule.generateSampleLabReportDataUrl(item.date, samplingPoint, {
-                            ph: item.ph, ss: item.ss, tds: item.tds, tss: item.tss, tkn: item.tkn,
+                            ph: item.ph, ss: item.ss, tds: item.tds, tds_tap: item.tds_tap || 0, tss: item.tss, tkn: item.tkn,
                             go: item.go, sulfide: item.sulfide, bod: item.bod, cod: item.cod, tcb: item.tcb, fcb: item.fcb
                         })
                         : '';
-                    const qPass = (item.ph >= 5.5 && item.ph <= 9.0) && (item.ss <= 50) && (item.tds <= 500) && (item.tss <= 30) && (item.tkn <= 35) && (item.go <= 20) && (item.sulfide <= 1.0) && (item.bod <= 20) && (item.cod <= 120) && (item.tcb <= 1000) && (item.fcb <= 400);
+                    const qNetTds = Math.max(0, Number(item.tds || 0) - Number(item.tds_tap || 0));
+                    const qPass = (item.ph >= 5.5 && item.ph <= 9.0) && (item.ss <= 50) && (qNetTds <= 500) && (item.tss <= 30) && (item.tkn <= 35) && (item.go <= 20) && (item.sulfide <= 1.0) && (item.bod <= 20) && (item.cod <= 120) && (item.tcb <= 1000) && (item.fcb <= 400);
 
                     const record = {
                         id: generateUUID(),
@@ -17566,6 +17666,7 @@ class AutoGeneratorController {
                         ph: Number(item.ph),
                         ss: Number(item.ss),
                         tds: Number(item.tds),
+                        tds_tap: Number(item.tds_tap || 0),
                         tss: Number(item.tss),
                         tkn: Number(item.tkn),
                         go: Number(item.go),
@@ -22832,11 +22933,13 @@ class WaterQualityModule {
         this.prelimList = [];
         this.filteredPrelim = [];
         this.quarterlyList = [];
+        this.filteredQuarterly = [];
         this.editingPrelimId = null;
         this.editingQuarterlyId = null;
         this.uploadedPrelimAttachments = [];
         this.uploadedQuarterlyAttachments = [];
         this._detailAttachments = [];
+        this._loadingPromise = null;
         this.eventsBound = false;
         this.isSavingPrelim = false;
         this.isSavingQuarterly = false;
@@ -22855,6 +22958,12 @@ class WaterQualityModule {
             endDate: '',
             year: 'all',
             month: 'all'
+        };
+        this.quarterlyFilters = {
+            search: '',
+            year: 'all',
+            status: 'all',
+            sortOrder: 'date_desc'
         };
         this.currentTab = 'prelim';
     }
@@ -22909,7 +23018,7 @@ class WaterQualityModule {
         };
     }
 
-    switchTab(tab = 'prelim') {
+    switchTab(tab = 'prelim', syncRoute = true) {
         this.currentTab = tab;
         const tabPrelim = document.getElementById('tab-btn-prelim');
         const tabQuarter = document.getElementById('tab-btn-quarter');
@@ -22926,7 +23035,11 @@ class WaterQualityModule {
             if (tabPrelim) tabPrelim.className = 'btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium px-4 py-2.5 rounded-xl border border-slate-700 flex items-center gap-2 transition cursor-pointer';
             if (secPrelim) secPrelim.style.display = 'none';
             if (secQuarter) secQuarter.style.display = 'block';
-            this.renderQuarterlyTable(this.quarterlyList);
+            this.applyQuarterlyFilters();
+        }
+
+        if (syncRoute && window.App && typeof window.App.syncWaterQualityRouteUI === 'function') {
+            window.App.syncWaterQualityRouteUI(tab === 'quarter' ? 'quarterly-quality' : 'water-quality');
         }
     }
 
@@ -23117,11 +23230,34 @@ class WaterQualityModule {
         const selectMonth = document.getElementById('filter-wq-month');
         if (selectMonth) selectMonth.addEventListener('change', (e) => { this.filters.month = e.target.value; this.currentPage = 1; this.applyFilters(); });
 
-        // ตรวจสอบเกณฑ์มาตรฐานทันทีที่กรอก
+        // ตัวกรองผลตรวจคุณภาพน้ำทิ้งประจำไตรมาส (11 พารามิเตอร์)
+        const qSearch = document.getElementById('filter-qwq-search');
+        if (qSearch) qSearch.addEventListener('input', (e) => { this.quarterlyFilters.search = e.target.value; this.quarterlyCurrentPage = 1; this.applyQuarterlyFilters(); });
+
+        const qYear = document.getElementById('filter-qwq-year');
+        if (qYear) qYear.addEventListener('change', (e) => { this.quarterlyFilters.year = e.target.value; this.quarterlyCurrentPage = 1; this.applyQuarterlyFilters(); });
+
+        const qStatus = document.getElementById('filter-qwq-status');
+        if (qStatus) qStatus.addEventListener('change', (e) => { this.quarterlyFilters.status = e.target.value; this.quarterlyCurrentPage = 1; this.applyQuarterlyFilters(); });
+
+        const qSort = document.getElementById('filter-qwq-sort');
+        if (qSort) qSort.addEventListener('change', (e) => { this.quarterlyFilters.sortOrder = e.target.value; this.quarterlyCurrentPage = 1; this.applyQuarterlyFilters(); });
+
+        const btnQwqReset = document.getElementById('btn-qwq-reset-filter');
+        if (btnQwqReset) btnQwqReset.addEventListener('click', () => this.resetQuarterlyFilters(true));
+
+        // ตรวจสอบเกณฑ์มาตรฐานทันทีที่กรอก (คุณภาพน้ำเบื้องต้น)
         const fields = ['wq-form-ph', 'pwq-form-ph', 'wq-form-do', 'pwq-form-do', 'wq-form-tds', 'pwq-form-tds', 'wq-form-cl', 'pwq-form-chlorine', 'wq-form-sed', 'pwq-form-sediment'];
         fields.forEach(id => {
             const el = document.getElementById(id);
             if (el) el.addEventListener('input', () => this.checkStandardLive());
+        });
+
+        // คำนวณส่วนต่าง TDS สุทธิ (น้ำทิ้ง - น้ำประปา) และประเมินเกณฑ์ 11 พารามิเตอร์แบบเรียลไทม์
+        const qwqFields = ['qwq-form-ph', 'qwq-form-ss', 'qwq-form-tds', 'qwq-form-tds-tap', 'qwq-form-tss', 'qwq-form-tkn', 'qwq-form-go', 'qwq-form-sulfide', 'qwq-form-bod', 'qwq-form-cod', 'qwq-form-tcb', 'qwq-form-fcb'];
+        qwqFields.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', () => this.updateQuarterlyLivePreview());
         });
 
         // ปุ่มเพิ่มผู้ตรวจสอบคุณภาพน้ำแบบด่วน
@@ -23312,24 +23448,249 @@ class WaterQualityModule {
         this.applyFilters();
     }
 
+    computeNetQuarterlyTds(tdsEffluentRaw, tdsTapRaw) {
+        const tdsEffluent = this._parseNumOrNull(tdsEffluentRaw);
+        const tdsTap = this._parseNumOrNull(tdsTapRaw);
+        if (tdsEffluent === null) {
+            return { tdsEffluent: null, tdsTap, tdsNet: null, isPass: true };
+        }
+        const tapVal = tdsTap !== null ? tdsTap : 0;
+        const tdsNet = parseFloat(Math.max(0, tdsEffluent - tapVal).toFixed(2));
+        return {
+            tdsEffluent,
+            tdsTap,
+            tdsNet,
+            isPass: tdsNet <= 500
+        };
+    }
+
+    updateQuarterlyLivePreview() {
+        const ph = this._parseNumOrNull(document.getElementById('qwq-form-ph')?.value);
+        const ss = this._parseNumOrNull(document.getElementById('qwq-form-ss')?.value);
+        const tdsEff = this._parseNumOrNull(document.getElementById('qwq-form-tds')?.value);
+        const tdsTap = this._parseNumOrNull(document.getElementById('qwq-form-tds-tap')?.value);
+        const tss = this._parseNumOrNull(document.getElementById('qwq-form-tss')?.value);
+        const tkn = this._parseNumOrNull(document.getElementById('qwq-form-tkn')?.value);
+        const go = this._parseNumOrNull(document.getElementById('qwq-form-go')?.value);
+        const sulfide = this._parseNumOrNull(document.getElementById('qwq-form-sulfide')?.value);
+        const bod = this._parseNumOrNull(document.getElementById('qwq-form-bod')?.value);
+        const cod = this._parseNumOrNull(document.getElementById('qwq-form-cod')?.value);
+        const tcb = this._parseNumOrNull(document.getElementById('qwq-form-tcb')?.value);
+        const fcb = this._parseNumOrNull(document.getElementById('qwq-form-fcb')?.value);
+
+        const tdsInfo = this.computeNetQuarterlyTds(tdsEff, tdsTap);
+        const valEl = document.getElementById('qwq-tds-net-val');
+        const badgeEl = document.getElementById('qwq-tds-net-badge');
+        if (valEl && badgeEl) {
+            if (tdsInfo.tdsNet === null) {
+                valEl.textContent = '-';
+                badgeEl.className = 'badge badge-secondary text-[10px] py-0.5 px-2';
+                badgeEl.textContent = 'รอระบุค่า TDS';
+            } else {
+                const effTxt = Number.isInteger(tdsInfo.tdsEffluent) ? tdsInfo.tdsEffluent.toFixed(0) : tdsInfo.tdsEffluent.toFixed(1);
+                const tapNum = tdsInfo.tdsTap !== null ? tdsInfo.tdsTap : 0;
+                const tapTxt = Number.isInteger(tapNum) ? tapNum.toFixed(0) : tapNum.toFixed(1);
+                const netTxt = Number.isInteger(tdsInfo.tdsNet) ? tdsInfo.tdsNet.toFixed(0) : tdsInfo.tdsNet.toFixed(1);
+                valEl.textContent = `${effTxt} − ${tapTxt} = ${netTxt}`;
+                if (tdsInfo.isPass) {
+                    badgeEl.className = 'badge badge-success text-[10px] py-0.5 px-2';
+                    badgeEl.textContent = '✓ ผ่าน (≤ 500)';
+                } else {
+                    badgeEl.className = 'badge badge-danger text-[10px] py-0.5 px-2';
+                    badgeEl.textContent = '✗ ไม่ผ่าน (> 500)';
+                }
+            }
+        }
+
+        const hasAny = [ph, ss, tdsEff, tss, tkn, go, sulfide, bod, cod, tcb, fcb].some(v => v !== null);
+        const statusEl = document.getElementById('qwq-form-status');
+        if (hasAny && statusEl) {
+            const allPass =
+                (ph === null || (ph >= 5.5 && ph <= 9.0)) &&
+                (ss === null || ss <= 50) &&
+                tdsInfo.isPass &&
+                (tss === null || tss <= 30) &&
+                (tkn === null || tkn <= 35) &&
+                (go === null || go <= 20) &&
+                (sulfide === null || sulfide <= 1.0) &&
+                (bod === null || bod <= 20) &&
+                (cod === null || cod <= 120) &&
+                (tcb === null || tcb <= 1000) &&
+                (fcb === null || fcb <= 400);
+            statusEl.value = allPass ? 'ผ่านเกณฑ์มาตรฐาน' : 'ไม่ผ่านเกณฑ์มาตรฐาน';
+        }
+    }
+
+    isQuarterlyItemPass(item) {
+        if (!item) return false;
+        const ph = this._parseNumOrNull(item.ph);
+        const bod = this._parseNumOrNull(item.bod);
+        const cod = this._parseNumOrNull(item.cod);
+        const ss = this._parseNumOrNull(item.ss);
+        const tss = this._parseNumOrNull(item.tss);
+        const tdsInfo = this.computeNetQuarterlyTds(item.tds, item.tds_tap);
+        const tkn = this._parseNumOrNull(item.tkn);
+        const go = this._parseNumOrNull(item.go !== undefined ? item.go : item.grease_oil);
+        const sulfide = this._parseNumOrNull(item.sulfide);
+        const tcb = this._parseNumOrNull(item.tcb);
+        const fcb = this._parseNumOrNull(item.fcb);
+
+        const hasAny = [ph, bod, cod, ss, tss, tdsInfo.tdsEffluent, tkn, go, sulfide, tcb, fcb].some(v => v !== null);
+        if (!hasAny) {
+            return item.status === 'ผ่านเกณฑ์มาตรฐาน' || item.status === 'ผ่านเกณฑ์';
+        }
+        return (
+            (ph === null || (ph >= 5.5 && ph <= 9.0)) &&
+            (bod === null || bod <= 20) &&
+            (cod === null || cod <= 120) &&
+            (ss === null || ss <= 50) &&
+            (tss === null || tss <= 30) &&
+            tdsInfo.isPass &&
+            (tkn === null || tkn <= 35) &&
+            (go === null || go <= 20) &&
+            (sulfide === null || sulfide <= 1.0) &&
+            (tcb === null || tcb <= 1000) &&
+            (fcb === null || fcb <= 400)
+        );
+    }
+
+    _syncQuarterlyYearOptions() {
+        const yEl = document.getElementById('filter-qwq-year');
+        if (!yEl) return;
+        const currentVal = this.quarterlyFilters.year || 'all';
+        const years = new Set([String(new Date().getFullYear() + 543), '2569', '2568', '2567']);
+        (this.quarterlyList || []).forEach(item => {
+            const raw = String(item.sampling_date || '').trim();
+            if (raw.length >= 4) {
+                const yNum = parseInt(raw.slice(0, 4), 10);
+                if (!isNaN(yNum)) years.add(String(yNum > 2400 ? yNum : yNum + 543));
+            }
+        });
+        const sorted = Array.from(years).sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
+        yEl.innerHTML = '<option value="all">ทุกปี</option>' + sorted.map(y => `<option value="${y}">${y}</option>`).join('');
+        yEl.value = sorted.includes(currentVal) ? currentVal : 'all';
+    }
+
+    applyQuarterlyFilters() {
+        const q = (this.quarterlyFilters.search || '').trim().toLowerCase();
+        const yearFilter = this.quarterlyFilters.year || 'all';
+        const statusFilter = this.quarterlyFilters.status || 'all';
+        const sortOrder = this.quarterlyFilters.sortOrder || 'date_desc';
+
+        const list = (this.quarterlyList || []).filter(item => {
+            if (q) {
+                const hay = [item.sampling_date, item.sampling_point, item.inspector, item.remarks, item.action_taken, item.status]
+                    .filter(Boolean).join(' ').toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            if (yearFilter !== 'all') {
+                const raw = String(item.sampling_date || '').trim();
+                let yBE = '';
+                if (raw.length >= 4) {
+                    const yNum = parseInt(raw.slice(0, 4), 10);
+                    if (!isNaN(yNum)) yBE = String(yNum > 2400 ? yNum : yNum + 543);
+                }
+                if (yBE !== String(yearFilter)) return false;
+            }
+            if (statusFilter !== 'all') {
+                const pass = this.isQuarterlyItemPass(item);
+                if (statusFilter === 'passed' && !pass) return false;
+                if (statusFilter === 'failed' && pass) return false;
+            }
+            return true;
+        });
+
+        const dir = sortOrder === 'date_asc' ? 'asc' : 'desc';
+        this.filteredQuarterly = (window.App && window.App.sortData)
+            ? window.App.sortData(list, 'sampling_date', dir)
+            : list;
+
+        const qBadge = document.getElementById('qwq-total-count-badge');
+        if (qBadge) qBadge.textContent = (this.quarterlyList || []).length.toLocaleString('th-TH');
+
+        this.renderQuarterlyTable(this.filteredQuarterly);
+    }
+
+    resetQuarterlyFilters(showToast = true) {
+        this.quarterlyFilters = { search: '', year: 'all', status: 'all', sortOrder: 'date_desc' };
+        const sEl = document.getElementById('filter-qwq-search');
+        const yEl = document.getElementById('filter-qwq-year');
+        const stEl = document.getElementById('filter-qwq-status');
+        const soEl = document.getElementById('filter-qwq-sort');
+        if (sEl) sEl.value = '';
+        if (yEl) yEl.value = 'all';
+        if (stEl) stEl.value = 'all';
+        if (soEl) soEl.value = 'date_desc';
+        this.quarterlyCurrentPage = 1;
+        this.applyQuarterlyFilters();
+        if (showToast && typeof Swal !== 'undefined') {
+            Swal.fire({
+                icon: 'info',
+                title: 'แสดงผลตรวจไตรมาสทั้งหมด',
+                timer: 900,
+                showConfirmButton: false,
+                toast: true,
+                position: 'top-end'
+            });
+        }
+    }
+
     async loadData() {
-        this.prelimList = await window.DataStore.getAll('preliminary_water_quality', { orderBy: 'recorded_at', ascending: false });
-        this.quarterlyList = await window.DataStore.getAll('quarterly_water_quality', { orderBy: 'sampling_date', ascending: false });
+        if (this._loadingPromise) return this._loadingPromise;
 
-        const sampleSeedFlag = localStorage.getItem('wwtp_sample_data_seeded');
-        if (!sampleSeedFlag) {
-            const mockQuarterlyIds = ['qw-01', 'qw-02', 'qw-03'];
-            this.quarterlyList = (this.quarterlyList || []).filter(x => !mockQuarterlyIds.includes(x.id));
-            const mockPrelimIds = ['wq-01', 'wq-02', 'wq-03', 'wq-04', 'wq-05', 'wq-06', 'wq-07', 'wq-08', 'wq-09', 'wq-10', 'wq-11', 'wq-12', 'wq-13', 'wq-14', 'wq-15'];
-            this.prelimList = (this.prelimList || []).filter(x => !mockPrelimIds.includes(x.id));
-        }
+        const runLoad = async () => {
+            const sampleSeedFlag = localStorage.getItem('wwtp_sample_data_seeded');
+            const filterMocks = (prelimArr, quarterArr) => {
+                let p = prelimArr || [];
+                let q = quarterArr || [];
+                if (!sampleSeedFlag) {
+                    const mockQuarterlyIds = ['qw-01', 'qw-02', 'qw-03'];
+                    const mockPrelimIds = ['wq-01', 'wq-02', 'wq-03', 'wq-04', 'wq-05', 'wq-06', 'wq-07', 'wq-08', 'wq-09', 'wq-10', 'wq-11', 'wq-12', 'wq-13', 'wq-14', 'wq-15'];
+                    q = q.filter(x => !mockQuarterlyIds.includes(x.id));
+                    p = p.filter(x => !mockPrelimIds.includes(x.id));
+                }
+                if (window.App && window.App.sortData) {
+                    q = window.App.sortData(q, 'sampling_date', 'desc');
+                }
+                return { p, q };
+            };
 
-        if (window.App && window.App.sortData) {
-            this.quarterlyList = window.App.sortData(this.quarterlyList, 'sampling_date', 'desc');
-        }
-        this.populateSamplingPointsDropdown();
-        this.applyFilters();
-        this.renderQuarterlyTable(this.quarterlyList);
+            // แสดงข้อมูลจาก Cache ทันที (<10ms) หากมีอยู่ในเครื่อง เพื่อให้เปิดหน้าได้ไว
+            if (window.DataStore && typeof window.DataStore.getLocalAll === 'function') {
+                try {
+                    const cP = window.DataStore.getLocalAll('preliminary_water_quality', 'recorded_at', false);
+                    const cQ = window.DataStore.getLocalAll('quarterly_water_quality', 'sampling_date', false);
+                    if ((cP && cP.length) || (cQ && cQ.length)) {
+                        const resC = filterMocks(cP, cQ);
+                        this.prelimList = resC.p;
+                        this.quarterlyList = resC.q;
+                        this._syncQuarterlyYearOptions();
+                        this.populateSamplingPointsDropdown();
+                        this.applyFilters();
+                        this.applyQuarterlyFilters();
+                    }
+                } catch (e) {}
+            }
+
+            // ดึงข้อมูลสดจาก Supabase แบบขนานทั้ง 2 ตาราง
+            const [freshPrelim, freshQuarter] = await Promise.all([
+                window.DataStore.getAll('preliminary_water_quality', { orderBy: 'recorded_at', ascending: false }),
+                window.DataStore.getAll('quarterly_water_quality', { orderBy: 'sampling_date', ascending: false })
+            ]);
+
+            const res = filterMocks(freshPrelim, freshQuarter);
+            this.prelimList = res.p;
+            this.quarterlyList = res.q;
+            this._syncQuarterlyYearOptions();
+            this.populateSamplingPointsDropdown();
+            this.applyFilters();
+            this.applyQuarterlyFilters();
+        };
+
+        this._loadingPromise = runLoad().finally(() => {
+            this._loadingPromise = null;
+        });
+        return this._loadingPromise;
     }
 
     applyFilters() {
@@ -23758,6 +24119,8 @@ class WaterQualityModule {
             `;
             const tfoot = document.getElementById('table-quarterly-quality-foot');
             if (tfoot) tfoot.innerHTML = '';
+            const pag = document.getElementById('pagination-quarterly-quality');
+            if (pag) pag.innerHTML = '';
             return;
         }
 
@@ -23767,34 +24130,9 @@ class WaterQualityModule {
 
         // คำนวณสถิติรวมจากข้อมูลทั้งหมด (ก่อนแบ่งหน้า)
         dataList.forEach(item => {
-            const ph = this._parseNumOrNull(item.ph);
             const bod = this._parseNumOrNull(item.bod);
             const cod = this._parseNumOrNull(item.cod);
-            const ss = this._parseNumOrNull(item.ss);
-            const tss = this._parseNumOrNull(item.tss);
-            const tds = this._parseNumOrNull(item.tds);
-            const tkn = this._parseNumOrNull(item.tkn);
-            const go = this._parseNumOrNull(item.go !== undefined ? item.go : item.grease_oil);
-            const sulfide = this._parseNumOrNull(item.sulfide);
-            const tcb = this._parseNumOrNull(item.tcb);
-            const fcb = this._parseNumOrNull(item.fcb);
-
-            const hasAny = [ph, bod, cod, ss, tss, tds, tkn, go, sulfide, tcb, fcb].some(v => v !== null);
-            const isItemPass = hasAny ? (
-                (ph === null || (ph >= 5.5 && ph <= 9.0)) &&
-                (bod === null || bod <= 20) &&
-                (cod === null || cod <= 120) &&
-                (ss === null || ss <= 50) &&
-                (tss === null || tss <= 30) &&
-                (tds === null || tds <= 500) &&
-                (tkn === null || tkn <= 35) &&
-                (go === null || go <= 20) &&
-                (sulfide === null || sulfide <= 1.0) &&
-                (tcb === null || tcb <= 1000) &&
-                (fcb === null || fcb <= 400)
-            ) : (item.status === 'ผ่านเกณฑ์มาตรฐาน' || item.status === 'ผ่านเกณฑ์');
-
-            if (isItemPass) passCount++;
+            if (this.isQuarterlyItemPass(item)) passCount++;
             if (bod !== null) { sumBod += bod; countBod++; }
             if (cod !== null) { sumCod += cod; countCod++; }
         });
@@ -23814,7 +24152,11 @@ class WaterQualityModule {
             const cod = this._parseNumOrNull(item.cod);
             const ss = this._parseNumOrNull(item.ss);
             const tss = this._parseNumOrNull(item.tss);
-            const tds = this._parseNumOrNull(item.tds);
+            const tdsInfo = this.computeNetQuarterlyTds(item.tds, item.tds_tap);
+            const tds = tdsInfo.tdsNet;
+            const tdsTitle = tdsInfo.tdsEffluent !== null
+                ? `TDS สุทธิ (น้ำทิ้ง ${tdsInfo.tdsEffluent.toFixed(0)} − น้ำประปา ${(tdsInfo.tdsTap || 0).toFixed(0)} = ${tdsInfo.tdsNet.toFixed(0)} mg/L) เกณฑ์ ≤ 500 mg/L`
+                : 'TDS: เกณฑ์ ≤ 500 mg/L';
             const tkn = this._parseNumOrNull(item.tkn);
             const go = this._parseNumOrNull(item.go !== undefined ? item.go : item.grease_oil);
             const sulfide = this._parseNumOrNull(item.sulfide);
@@ -23826,14 +24168,14 @@ class WaterQualityModule {
             const isCodPass = cod === null || cod <= 120;
             const isSsPass = ss === null || ss <= 50;
             const isTssPass = tss === null || tss <= 30;
-            const isTdsPass = tds === null || tds <= 500;
+            const isTdsPass = tdsInfo.isPass;
             const isTknPass = tkn === null || tkn <= 35;
             const isGoPass = go === null || go <= 20;
             const isSulfidePass = sulfide === null || sulfide <= 1.0;
             const isTcbPass = tcb === null || tcb <= 1000;
             const isFcbPass = fcb === null || fcb <= 400;
 
-            const hasAny = [ph, bod, cod, ss, tss, tds, tkn, go, sulfide, tcb, fcb].some(v => v !== null);
+            const hasAny = [ph, bod, cod, ss, tss, tdsInfo.tdsEffluent, tkn, go, sulfide, tcb, fcb].some(v => v !== null);
             const isItemPass = hasAny
                 ? (isPhPass && isBodPass && isCodPass && isSsPass && isTssPass && isTdsPass && isTknPass && isGoPass && isSulfidePass && isTcbPass && isFcbPass)
                 : (item.status === 'ผ่านเกณฑ์มาตรฐาน' || item.status === 'ผ่านเกณฑ์');
@@ -23865,7 +24207,7 @@ class WaterQualityModule {
                         <span class="text-slate-500">/</span>
                         <span class="${isTssPass ? 'text-slate-300' : 'text-rose-400 font-bold'}" title="TSS: เกณฑ์ &le; 30 mg/L">${tss !== null ? tss.toFixed(1) : '-'}</span>
                         <span class="text-slate-500">/</span>
-                        <span class="${isTdsPass ? 'text-slate-300' : 'text-rose-400 font-bold'}" title="TDS: เกณฑ์ &le; 500 mg/L">${tds !== null ? tds.toFixed(0) : '-'}</span>
+                        <span class="${isTdsPass ? 'text-slate-300' : 'text-rose-400 font-bold'}" title="${this._esc(tdsTitle)}">${tds !== null ? tds.toFixed(0) : '-'}</span>
                     </td>
                     <td class="font-mono text-right text-xs whitespace-nowrap">
                         <span class="${isTknPass ? 'text-purple-300' : 'text-rose-400 font-bold'}" title="TKN: เกณฑ์ &le; 35 mg/L">${tkn !== null ? tkn.toFixed(1) : '-'}</span>
@@ -23958,12 +24300,12 @@ class WaterQualityModule {
                 ],
                 onPageChange: (p) => {
                     this.quarterlyCurrentPage = p;
-                    this.renderQuarterlyTable(this.quarterlyList);
+                    this.renderQuarterlyTable(dataList);
                 },
                 onPageSizeChange: (s) => {
                     this.quarterlyPageSize = s;
                     this.quarterlyCurrentPage = 1;
-                    this.renderQuarterlyTable(this.quarterlyList);
+                    this.renderQuarterlyTable(dataList);
                 }
             });
         }
@@ -24679,7 +25021,9 @@ class WaterQualityModule {
         const dateStr = samplingDate || new Date().toISOString().split('T')[0];
         const ph = params.ph !== undefined ? params.ph : 7.35;
         const ss = params.ss !== undefined ? params.ss : 16.5;
-        const tds = params.tds !== undefined ? params.tds : 320.0;
+        const tds = params.tds !== undefined ? params.tds : 380.0;
+        const tdsTap = params.tds_tap !== undefined ? params.tds_tap : 120.0;
+        const tdsNet = Math.max(0, Number(tds) - Number(tdsTap)).toFixed(0);
         const tss = params.tss !== undefined ? params.tss : 12.0;
         const tkn = params.tkn !== undefined ? params.tkn : 14.5;
         const go = params.go !== undefined ? params.go : 4.2;
@@ -24735,7 +25079,7 @@ class WaterQualityModule {
             ${[
                 { n: '1', name: 'ความเป็นกรด-ด่าง (pH)', method: 'Electrometric Method', std: '5.50 - 9.00', val: `${ph}`, unit: '', pass: true },
                 { n: '2', name: 'สารแขวนลอย (Suspended Solids - SS)', method: 'Glass Fiber Filter Dried at 105°C', std: '≤ 50.0 mg/L', val: `${ss}`, unit: 'mg/L', pass: true },
-                { n: '3', name: 'สารละลายทั้งหมด (TDS)', method: 'Dried at 180°C', std: '≤ 500.0 mg/L', val: `${tds}`, unit: 'mg/L', pass: true },
+                { n: '3', name: `สารละลายทั้งหมด TDS (น้ำทิ้ง−น้ำประปา)`, method: `Dried at 180°C (${tds}−${tdsTap})`, std: '≤ 500.0 mg/L', val: `${tdsNet}`, unit: 'mg/L', pass: true },
                 { n: '4', name: 'ของแข็งแขวนลอยทั้งหมด (TSS)', method: 'Gravimetric Method', std: '≤ 30.0 mg/L', val: `${tss}`, unit: 'mg/L', pass: true },
                 { n: '5', name: 'ไนโตรเจนทั้งหมด (TKN)', method: 'Macro-Kjeldahl Method', std: '≤ 35.0 mg/L', val: `${tkn}`, unit: 'mg/L', pass: true },
                 { n: '6', name: 'น้ำมันและไขมัน (Grease & Oil)', method: 'Partition-Gravimetric Method', std: '≤ 20.0 mg/L', val: `${go}`, unit: 'mg/L', pass: true },
@@ -24806,7 +25150,8 @@ class WaterQualityModule {
         // 11. FCB: 35 - 220 MPN/100ml (เกณฑ์ <= 400 MPN)
         const ph = +(7.10 + Math.random() * 0.70).toFixed(2);
         const ss = +(12.0 + Math.random() * 16.0).toFixed(1);
-        const tds = +(240.0 + Math.random() * 160.0).toFixed(1);
+        const tdsTap = Math.round(110 + Math.random() * 60);
+        const tds = Math.round(tdsTap + 180 + Math.random() * 190);
         const tss = +(9.0 + Math.random() * 13.0).toFixed(1);
         const tkn = +(8.0 + Math.random() * 14.0).toFixed(1);
         const go = +(1.8 + Math.random() * 5.2).toFixed(1);
@@ -24824,6 +25169,7 @@ class WaterQualityModule {
         setVal('qwq-form-ph', ph);
         setVal('qwq-form-ss', ss);
         setVal('qwq-form-tds', tds);
+        setVal('qwq-form-tds-tap', tdsTap);
         setVal('qwq-form-tss', tss);
         setVal('qwq-form-tkn', tkn);
         setVal('qwq-form-go', go);
@@ -24832,6 +25178,7 @@ class WaterQualityModule {
         setVal('qwq-form-cod', cod);
         setVal('qwq-form-tcb', tcb);
         setVal('qwq-form-fcb', fcb);
+        this.updateQuarterlyLivePreview();
         setVal('qwq-form-status', 'ผ่านเกณฑ์มาตรฐาน');
         setVal('qwq-form-action', 'ระบบบำบัดน้ำเสียทำงานเต็มประสิทธิภาพ ผลวิเคราะห์ห้องปฏิบัติการผ่านเกณฑ์มาตรฐานกระทรวงสาธารณสุขครบ 11 พารามิเตอร์');
         setVal('qwq-form-remarks', 'ตรวจวิเคราะห์ตามวิธีมาตรฐาน Standard Methods for the Examination of Water and Wastewater (กรมควบคุมมลพิษ & สธ.)');
@@ -24847,7 +25194,7 @@ class WaterQualityModule {
         const defaultDate = (window.App && window.App.getLocalDateISO) ? window.App.getLocalDateISO() : new Date().toISOString().split('T')[0];
         const samplingDate = document.getElementById('qwq-form-date')?.value || defaultDate;
         const samplingPoint = document.getElementById('qwq-form-point')?.value || 'จุดปลายท่อออกจากระบบบำบัดน้ำเสีย';
-        const sampleReport = this.generateSampleLabReportDataUrl(samplingDate, samplingPoint, { ph, ss, tds, tss, tkn, go, sulfide, bod, cod, tcb, fcb });
+        const sampleReport = this.generateSampleLabReportDataUrl(samplingDate, samplingPoint, { ph, ss, tds, tds_tap: tdsTap, tss, tkn, go, sulfide, bod, cod, tcb, fcb });
 
         if (window.AttachmentManager && typeof window.AttachmentManager.setDropzoneValue === 'function') {
             window.AttachmentManager.setDropzoneValue('qwq', sampleReport, 'ใบรายงานผลวิเคราะห์_11พารามิเตอร์_สธ.svg', false);
@@ -24887,7 +25234,8 @@ class WaterQualityModule {
 
         const ph = +(7.15 + Math.random() * 0.65).toFixed(2);
         const ss = +(14.0 + Math.random() * 15.0).toFixed(1);
-        const tds = +(260.0 + Math.random() * 150.0).toFixed(1);
+        const tdsTap = Math.round(115 + Math.random() * 55);
+        const tds = Math.round(tdsTap + 190 + Math.random() * 170);
         const tss = +(10.0 + Math.random() * 12.0).toFixed(1);
         const tkn = +(9.0 + Math.random() * 13.0).toFixed(1);
         const go = +(2.0 + Math.random() * 4.8).toFixed(1);
@@ -24907,7 +25255,7 @@ class WaterQualityModule {
         const samplingDate = new Date().toISOString().split('T')[0];
 
         // สร้างใบรายงานผลแล็บรับรองมาตรฐานแนบไปด้วยอัตโนมัติ
-        const sampleReport = this.generateSampleLabReportDataUrl(samplingDate, point, { ph, ss, tds, tss, tkn, go, sulfide, bod, cod, tcb, fcb });
+        const sampleReport = this.generateSampleLabReportDataUrl(samplingDate, point, { ph, ss, tds, tds_tap: tdsTap, tss, tkn, go, sulfide, bod, cod, tcb, fcb });
 
         const payload = {
             sampling_date: samplingDate,
@@ -24915,6 +25263,7 @@ class WaterQualityModule {
             ph: ph,
             ss: ss,
             tds: tds,
+            tds_tap: tdsTap,
             tss: tss,
             tkn: tkn,
             go: go,
@@ -25096,6 +25445,7 @@ class WaterQualityModule {
 
         this.uploadedQuarterlyAttachments = [];
         this.resetQuarterlyDropzone();
+        this.updateQuarterlyLivePreview();
 
         window.App.openModal('modal-quarter-quality');
     }
@@ -25118,6 +25468,7 @@ class WaterQualityModule {
         setVal('qwq-form-ph', item.ph);
         setVal('qwq-form-ss', item.ss);
         setVal('qwq-form-tds', item.tds);
+        setVal('qwq-form-tds-tap', item.tds_tap !== undefined && item.tds_tap !== null ? item.tds_tap : '');
         setVal('qwq-form-tss', item.tss);
         setVal('qwq-form-tkn', item.tkn);
         setVal('qwq-form-go', item.go !== undefined ? item.go : (item.grease_oil !== undefined ? item.grease_oil : ''));
@@ -25138,6 +25489,8 @@ class WaterQualityModule {
             this.resetQuarterlyDropzone();
             setVal('qwq-form-file', labFile);
         }
+
+        this.updateQuarterlyLivePreview();
 
         window.App.openModal('modal-quarter-quality');
     }
@@ -25340,17 +25693,23 @@ class WaterQualityModule {
         const cod = parseFloat(item.cod);
         const ss = parseFloat(item.ss);
         const tss = parseFloat(item.tss);
-        const tds = parseFloat(item.tds);
+        const tdsInfo = this.computeNetQuarterlyTds(item.tds, item.tds_tap);
         const tkn = parseFloat(item.tkn);
         const go = parseFloat(item.go !== undefined ? item.go : item.grease_oil);
         const sulfide = parseFloat(item.sulfide);
         const tcb = parseFloat(item.tcb);
         const fcb = parseFloat(item.fcb);
 
+        const fmtTdsNum = (v) => (v !== null && !isNaN(v)) ? (Number.isInteger(v) ? v.toFixed(0) : v.toFixed(1)) : '-';
+        const tdsSubHtml = tdsInfo.tdsEffluent !== null
+            ? `<div class="text-[10px] text-cyan-300/80 font-mono mt-0.5">น้ำทิ้ง ${fmtTdsNum(tdsInfo.tdsEffluent)} − น้ำประปา ${fmtTdsNum(tdsInfo.tdsTap !== null ? tdsInfo.tdsTap : 0)} = ${fmtTdsNum(tdsInfo.tdsNet)} mg/L</div>`
+            : '';
+
         const params = [
             { name: '1. ค่าความเป็นกรด-ด่าง (pH)', val: !isNaN(ph) ? ph.toFixed(2) : '-', std: '5.50 - 9.00', pass: isNaN(ph) || (ph >= 5.5 && ph <= 9.0) },
             { name: '2. สารแขวนลอย (SS)', val: !isNaN(ss) ? `${ss.toFixed(1)} mg/L` : '-', std: '≤ 50.0 mg/L', pass: isNaN(ss) || ss <= 50 },
-            { name: '3. สารละลายทั้งหมด (TDS)', val: !isNaN(tds) ? `${tds.toFixed(0)} mg/L` : '-', std: '≤ 500 mg/L', pass: isNaN(tds) || tds <= 500 },
+            { name: `3. สารละลายทั้งหมด TDS (น้ำทิ้ง ≤500 mg/L)${tdsSubHtml}`, val: tdsInfo.tdsNet !== null ? `${fmtTdsNum(tdsInfo.tdsNet)} mg/L` : '-', std: '≤ 500 mg/L', pass: tdsInfo.isPass },
+            { name: '   ↳ ค่า TDS น้ำประปาอ้างอิง (น้ำประปา ≤500 mg/L)', val: tdsInfo.tdsTap !== null ? `${fmtTdsNum(tdsInfo.tdsTap)} mg/L` : '0 mg/L', std: 'ค่าหักลบอ้างอิง', pass: tdsInfo.tdsTap === null || tdsInfo.tdsTap <= 500, isInfoRow: true },
             { name: '4. ของแข็งแขวนลอยทั้งหมด (TSS)', val: !isNaN(tss) ? `${tss.toFixed(1)} mg/L` : '-', std: '≤ 30.0 mg/L', pass: isNaN(tss) || tss <= 30 },
             { name: '5. ไนโตรเจนทั้งหมด (TKN)', val: !isNaN(tkn) ? `${tkn.toFixed(1)} mg/L` : '-', std: '≤ 35.0 mg/L', pass: isNaN(tkn) || tkn <= 35 },
             { name: '6. น้ำมันและไขมัน (Grease & Oil)', val: !isNaN(go) ? `${go.toFixed(1)} mg/L` : '-', std: '≤ 20.0 mg/L', pass: isNaN(go) || go <= 20 },
@@ -25361,9 +25720,18 @@ class WaterQualityModule {
             { name: '11. แบคทีเรียฟีคัลโคลิฟอร์ม (FCB)', val: !isNaN(fcb) ? `${Math.round(fcb)} MPN/100ml` : '-', std: '≤ 400 MPN/100ml', pass: isNaN(fcb) || fcb <= 400 }
         ];
 
-        const allPass = params.every(p => p.pass);
+        const allPass = params.filter(p => !p.isInfoRow).every(p => p.pass);
 
-        const rowsHtml = params.map(p => `
+        const rowsHtml = params.map(p => p.isInfoRow ? `
+            <tr class="border-b border-slate-800/60 bg-slate-900/50 text-[11px]">
+                <td class="py-1 px-2 pl-5 text-sky-300/90 font-normal">${p.name}</td>
+                <td class="py-1 px-2 text-center text-slate-500 font-mono">${p.std}</td>
+                <td class="py-1 px-2 text-right font-mono font-semibold text-sky-300">${p.val}</td>
+                <td class="py-1 px-2 text-center">
+                    <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[10px]">น้ำประปา</span>
+                </td>
+            </tr>
+        ` : `
             <tr class="border-b border-slate-800/80 text-xs">
                 <td class="py-1.5 px-2 text-slate-300 font-medium">${p.name}</td>
                 <td class="py-1.5 px-2 text-center text-slate-400 font-mono">${p.std}</td>
@@ -25385,7 +25753,7 @@ class WaterQualityModule {
                 <div class="text-left text-xs space-y-3 p-3 bg-slate-900 rounded-xl border border-slate-800 max-h-[75vh] overflow-y-auto">
                     <div class="flex items-center justify-between text-slate-300 pb-2 border-b border-slate-800 flex-wrap gap-2">
                         <div><strong>วันที่เก็บตัวอย่าง:</strong> <span class="font-mono text-cyan-300 font-bold">${item.sampling_date || '-'}</span></div>
-                        <div><span class="badge ${allPass ? 'badge-success' : 'badge-danger'} font-bold">${item.status || (allPass ? 'ผ่านเกณฑ์มาตรฐาน' : 'ไม่ผ่านเกณฑ์มาตรฐาน')}</span></div>
+                        <div><span class="badge ${allPass ? 'badge-success' : 'badge-danger'} font-bold">${allPass ? 'ผ่านเกณฑ์มาตรฐาน' : 'ไม่ผ่านเกณฑ์มาตรฐาน'}</span></div>
                     </div>
                     <div class="text-slate-300"><strong>จุดเก็บตัวอย่าง:</strong> <span class="text-white font-medium">${item.sampling_point || '-'}</span></div>
                     
@@ -25465,6 +25833,7 @@ class WaterQualityModule {
         const ph = this._parseNumOrNull(document.getElementById('qwq-form-ph')?.value);
         const ss = this._parseNumOrNull(document.getElementById('qwq-form-ss')?.value);
         const tds = this._parseNumOrNull(document.getElementById('qwq-form-tds')?.value);
+        const tdsTap = this._parseNumOrNull(document.getElementById('qwq-form-tds-tap')?.value);
         const tss = this._parseNumOrNull(document.getElementById('qwq-form-tss')?.value);
         const tkn = this._parseNumOrNull(document.getElementById('qwq-form-tkn')?.value);
         const go = this._parseNumOrNull(document.getElementById('qwq-form-go')?.value);
@@ -25474,11 +25843,12 @@ class WaterQualityModule {
         const tcb = this._parseNumOrNull(document.getElementById('qwq-form-tcb')?.value);
         const fcb = this._parseNumOrNull(document.getElementById('qwq-form-fcb')?.value);
 
+        const tdsInfo = this.computeNetQuarterlyTds(tds, tdsTap);
         const hasAnyParam = [ph, ss, tds, tss, tkn, go, sulfide, bod, cod, tcb, fcb].some(v => v !== null);
         const allParamsPass = hasAnyParam ? (
             (ph === null || (ph >= 5.5 && ph <= 9.0)) &&
             (ss === null || ss <= 50) &&
-            (tds === null || tds <= 500) &&
+            tdsInfo.isPass &&
             (tss === null || tss <= 30) &&
             (tkn === null || tkn <= 35) &&
             (go === null || go <= 20) &&
@@ -25496,7 +25866,7 @@ class WaterQualityModule {
         const payload = {
             sampling_date: document.getElementById('qwq-form-date')?.value || todayStr,
             sampling_point: document.getElementById('qwq-form-point')?.value || 'จุดปลายท่อออกจากระบบบำบัดน้ำเสีย',
-            ph, ss, tds, tss, tkn, go, sulfide, bod, cod, tcb, fcb,
+            ph, ss, tds, tds_tap: tdsTap !== null ? tdsTap : 0, tss, tkn, go, sulfide, bod, cod, tcb, fcb,
             status: computedStatus,
             action_taken: document.getElementById('qwq-form-action')?.value?.trim() || '',
             lab_report_file: qwqFileVal,
@@ -25558,26 +25928,31 @@ class WaterQualityModule {
     }
 
     exportQuarterlyExcel() {
-        const data = this.quarterlyList.map((item, idx) => ({
-            'ลำดับ': idx + 1,
-            'วันที่เก็บตัวอย่าง': item.sampling_date,
-            'จุดเก็บตัวอย่าง': item.sampling_point,
-            'pH (5.5-9.0)': item.ph,
-            'SS (<=50 mg/L)': item.ss,
-            'TDS (<=500 mg/L)': item.tds,
-            'TSS (<=30 mg/L)': item.tss,
-            'TKN (<=35 mg/L)': item.tkn,
-            'Grease & Oil (<=20 mg/L)': item.go !== undefined ? item.go : item.grease_oil,
-            'Sulfide (<=1.0 mg/L)': item.sulfide,
-            'BOD (<=20 mg/L)': item.bod,
-            'COD (<=120 mg/L)': item.cod,
-            'TCB (<=1000 MPN)': item.tcb,
-            'FCB (<=400 MPN)': item.fcb,
-            'สถานะมาตรฐาน': item.status,
-            'การดำเนินการ': item.action_taken || '',
-            'ผู้ตรวจสอบ': item.inspector || '',
-            'หมายเหตุ': item.remarks || ''
-        }));
+        const data = this.quarterlyList.map((item, idx) => {
+            const tdsInfo = this.computeNetQuarterlyTds(item.tds, item.tds_tap);
+            return {
+                'ลำดับ': idx + 1,
+                'วันที่เก็บตัวอย่าง': item.sampling_date,
+                'จุดเก็บตัวอย่าง': item.sampling_point,
+                'pH (5.5-9.0)': item.ph,
+                'SS (<=50 mg/L)': item.ss,
+                'TDS (น้ำทิ้ง <=500 mg/L)': item.tds,
+                'TDS (น้ำประปา <=500 mg/L)': item.tds_tap ?? 0,
+                'TDS สุทธิ (น้ำทิ้ง-น้ำประปา <=500 mg/L)': tdsInfo.tdsNet ?? '',
+                'TSS (<=30 mg/L)': item.tss,
+                'TKN (<=35 mg/L)': item.tkn,
+                'Grease & Oil (<=20 mg/L)': item.go !== undefined ? item.go : item.grease_oil,
+                'Sulfide (<=1.0 mg/L)': item.sulfide,
+                'BOD (<=20 mg/L)': item.bod,
+                'COD (<=120 mg/L)': item.cod,
+                'TCB (<=1000 MPN)': item.tcb,
+                'FCB (<=400 MPN)': item.fcb,
+                'สถานะมาตรฐาน': item.status,
+                'การดำเนินการ': item.action_taken || '',
+                'ผู้ตรวจสอบ': item.inspector || '',
+                'หมายเหตุ': item.remarks || ''
+            };
+        });
         const wb = XLSX.utils.book_new();
         const ws = XLSX.utils.json_to_sheet(data);
         XLSX.utils.book_append_sheet(wb, ws, "ผลตรวจไตรมาส 11 รายการ");
@@ -25586,24 +25961,29 @@ class WaterQualityModule {
     }
 
     exportQuarterlyCSV() {
-        const data = this.quarterlyList.map((item, idx) => ({
-            'ลำดับ': idx + 1,
-            'วันที่เก็บตัวอย่าง': item.sampling_date,
-            'จุดเก็บตัวอย่าง': item.sampling_point,
-            'pH': item.ph,
-            'SS': item.ss,
-            'TDS': item.tds,
-            'TSS': item.tss,
-            'TKN': item.tkn,
-            'Grease & Oil': item.go !== undefined ? item.go : item.grease_oil,
-            'Sulfide': item.sulfide,
-            'BOD': item.bod,
-            'COD': item.cod,
-            'TCB': item.tcb,
-            'FCB': item.fcb,
-            'สถานะ': item.status,
-            'ผู้ตรวจสอบ': item.inspector
-        }));
+        const data = this.quarterlyList.map((item, idx) => {
+            const tdsInfo = this.computeNetQuarterlyTds(item.tds, item.tds_tap);
+            return {
+                'ลำดับ': idx + 1,
+                'วันที่เก็บตัวอย่าง': item.sampling_date,
+                'จุดเก็บตัวอย่าง': item.sampling_point,
+                'pH': item.ph,
+                'SS': item.ss,
+                'TDS (น้ำทิ้ง <=500 mg/L)': item.tds,
+                'TDS (น้ำประปา <=500 mg/L)': item.tds_tap ?? 0,
+                'TDS สุทธิ (น้ำทิ้ง-น้ำประปา)': tdsInfo.tdsNet ?? '',
+                'TSS': item.tss,
+                'TKN': item.tkn,
+                'Grease & Oil': item.go !== undefined ? item.go : item.grease_oil,
+                'Sulfide': item.sulfide,
+                'BOD': item.bod,
+                'COD': item.cod,
+                'TCB': item.tcb,
+                'FCB': item.fcb,
+                'สถานะ': item.status,
+                'ผู้ตรวจสอบ': item.inspector
+            };
+        });
         window.ExportImportModule.exportModuleCSV('ผลตรวจคุณภาพน้ำไตรมาส_รพ.๕๐พรรษา', data);
     }
 
@@ -36474,8 +36854,10 @@ class ExportImportModule {
                     'วันที่เก็บตัวอย่าง': item.sampling_date || '',
                     'จุดเก็บตัวอย่าง': item.sampling_point || '',
                     'pH (5.5-9.0)': item.ph ?? '',
-                    'SS (<=30)': item.ss ?? '',
-                    'TDS (<=500)': item.tds ?? '',
+                    'SS (<=50)': item.ss ?? '',
+                    'TDS (น้ำทิ้ง <=500 mg/L)': item.tds ?? '',
+                    'TDS (น้ำประปา <=500 mg/L)': item.tds_tap ?? 0,
+                    'TDS สุทธิ (น้ำทิ้ง-น้ำประปา <=500 mg/L)': (item.tds !== undefined && item.tds !== null && item.tds !== '') ? Math.max(0, Number(item.tds) - Number(item.tds_tap || 0)) : '',
                     'TSS (<=30)': item.tss ?? '',
                     'TKN (<=35)': item.tkn ?? '',
                     'Oil & Grease (<=20)': item.go ?? '',
@@ -36972,8 +37354,9 @@ class ExportImportModule {
                 sampling_date: sampDate,
                 sampling_point: this._pickStr(row, ['จุดเก็บตัวอย่าง', 'sampling_point'], 'จุดปลายท่อออกจากระบบบำบัดน้ำเสีย'),
                 ph: this._pickNum(row, ['pH (5.5-9.0)', 'pH', 'ph'], 7.2),
-                ss: this._pickNum(row, ['SS (<=30)', 'SS', 'ss'], 15),
-                tds: this._pickNum(row, ['TDS (<=500)', 'TDS', 'tds'], 350),
+                ss: this._pickNum(row, ['SS (<=50)', 'SS (<=30)', 'SS', 'ss'], 15),
+                tds: this._pickNum(row, ['TDS (น้ำทิ้ง <=500 mg/L)', 'TDS (<=500)', 'TDS', 'tds'], 350),
+                tds_tap: this._pickNum(row, ['TDS (น้ำประปา <=500 mg/L)', 'TDS น้ำประปา', 'tds_tap'], 0),
                 tss: this._pickNum(row, ['TSS (<=30)', 'TSS', 'tss'], 10),
                 tkn: this._pickNum(row, ['TKN (<=35)', 'Total Nitrogen (<=20)', 'TKN', 'tkn'], 12),
                 go: this._pickNum(row, ['Oil & Grease (<=20)', 'Oil & Grease (<=5)', 'GO', 'go'], 3),
@@ -38930,8 +39313,9 @@ class AppController {
         // ซ่อนทุก section
         document.querySelectorAll('.spa-section').forEach(sec => sec.classList.remove('active'));
 
-        // แสดง section ที่เลือก
-        const targetSection = document.getElementById(`section-${routeId}`);
+        // แสดง section ที่เลือก (รองรับหน้าผลตรวจคุณภาพน้ำทิ้งประจำไตรมาสที่ใช้ section เดียวกับคุณภาพน้ำ)
+        const targetSectionId = (routeId === 'quarterly-quality') ? 'section-water-quality' : `section-${routeId}`;
+        const targetSection = document.getElementById(targetSectionId);
         if (targetSection) {
             targetSection.classList.add('active');
         }
@@ -38961,7 +39345,8 @@ class AppController {
             'dashboard': { title: 'ภาพรวมระบบบำบัดน้ำเสีย', sub: 'แดชบอร์ดสรุปผลการเดินระบบและค่าดัชนีคุณภาพน้ำ' },
             'influent': { title: 'ปริมาณน้ำเสียเข้าสู่ระบบ', sub: 'บันทึกเลขมิเตอร์น้ำและคำนวณปริมาณน้ำเสีย 80%' },
             'electricity': { title: 'การใช้พลังงานไฟฟ้า', sub: 'บันทึกหน่วยไฟฟ้าและคำนวณค่าไฟฟ้าต่อวัน' },
-            'water-quality': { title: 'การตรวจสอบคุณภาพน้ำ', sub: 'ตรวจวัดคุณภาพน้ำเบื้องต้นและผลตรวจมาตรฐานประจำไตรมาส' },
+            'water-quality': { title: 'การตรวจสอบคุณภาพน้ำ', sub: 'ตรวจวัดคุณภาพน้ำเบื้องต้น (รายวัน/รายเวร) และผลตรวจมาตรฐานประจำไตรมาส' },
+            'quarterly-quality': { title: 'ผลตรวจน้ำทิ้งไตรมาส', sub: 'ผลวิเคราะห์น้ำทิ้ง 11 พารามิเตอร์ สธ.' },
             'machinery': { title: 'ตรวจสอบการทำงานของเครื่องจักร', sub: 'เช็คลิสต์ตรวจสภาพเครื่องจักร ปั๊มน้ำ และระบบเติมอากาศ' },
             'maintenance': { title: 'บันทึกการซ่อมบำรุง', sub: 'ประวัติงานบำรุงรักษาเชิงป้องกัน (PM) และงานแก้ไข' },
             'risk-incident': { title: 'บริหารความเสี่ยงและเหตุการณ์', sub: 'แผนจัดการความเสี่ยงและบันทึกเหตุการณ์ฉุกเฉิน' },
@@ -38989,6 +39374,10 @@ class AppController {
             } else if (routeId === 'electricity' && window.ElectricityModule) {
                 await window.ElectricityModule.loadData();
             } else if (routeId === 'water-quality' && window.WaterQualityModule) {
+                window.WaterQualityModule.switchTab('prelim', false);
+                await window.WaterQualityModule.loadData();
+            } else if (routeId === 'quarterly-quality' && window.WaterQualityModule) {
+                window.WaterQualityModule.switchTab('quarter', false);
                 await window.WaterQualityModule.loadData();
             } else if (routeId === 'machinery' && window.MachineryModule) {
                 await window.MachineryModule.loadData();
@@ -39020,6 +39409,37 @@ class AppController {
         document.body.scrollTop = 0;
         const mainContentEl = document.querySelector('.main-content');
         if (mainContentEl) mainContentEl.scrollTop = 0;
+    }
+
+    /**
+     * ซิงค์แถบเมนู Sidebar, ชื่อหน้า Top Navbar, ปุ่ม Action และ URL Hash
+     * เมื่อผู้ใช้กดสลับแท็บระหว่างคุณภาพน้ำเบื้องต้นกับผลตรวจประจำไตรมาสภายในหน้า
+     */
+    syncWaterQualityRouteUI(routeId) {
+        if (routeId !== 'water-quality' && routeId !== 'quarterly-quality') return;
+        this.currentRoute = routeId;
+
+        document.querySelectorAll('.nav-link[data-route]').forEach(link => {
+            link.classList.toggle('active', link.getAttribute('data-route') === routeId);
+        });
+        document.querySelectorAll('.mobile-nav-item[data-route]').forEach(item => {
+            item.classList.toggle('active', item.getAttribute('data-route') === routeId);
+        });
+
+        const pageTitle = document.getElementById('top-page-title');
+        const pageSubtitle = document.getElementById('top-page-subtitle');
+        if (routeId === 'quarterly-quality') {
+            if (pageTitle) pageTitle.innerText = 'ผลตรวจน้ำทิ้งไตรมาส';
+            if (pageSubtitle) pageSubtitle.innerText = 'ผลวิเคราะห์น้ำทิ้ง 11 พารามิเตอร์ สธ.';
+        } else {
+            if (pageTitle) pageTitle.innerText = 'การตรวจสอบคุณภาพน้ำ';
+            if (pageSubtitle) pageSubtitle.innerText = 'ตรวจวัดคุณภาพน้ำเบื้องต้น (รายวัน/รายเวร) และผลตรวจมาตรฐานประจำไตรมาส';
+        }
+
+        this.updateTopActionBar(routeId);
+        try {
+            window.history.replaceState({ route: routeId }, '', '#' + routeId);
+        } catch (e) {}
     }
 
     /**
@@ -39096,6 +39516,7 @@ class AppController {
             'influent',
             'electricity',
             'water-quality',
+            'quarterly-quality',
             'machinery',
             'maintenance',
             'risk-incident',
@@ -39159,6 +39580,16 @@ class AppController {
                 action: () => {
                     if (window.openAutoRecordModal) window.openAutoRecordModal('water_quality');
                     else if (window.AutoGeneratorModule) window.AutoGeneratorModule.openGeneratorModal('water_quality');
+                }
+            },
+            'quarterly-quality': {
+                label: '⚡ บันทึกผลแล็บไตรมาส',
+                icon: 'fa-solid fa-microscope',
+                title: 'บันทึกผลตรวจวิเคราะห์คุณภาพน้ำทิ้งประจำไตรมาส (11 พารามิเตอร์ สธ.) อัตโนมัติ',
+                action: () => {
+                    if (window.openAutoRecordModal) window.openAutoRecordModal('quarterly_water_quality');
+                    else if (window.AutoGeneratorModule) window.AutoGeneratorModule.openGeneratorModal('quarterly_water_quality');
+                    else if (window.WaterQualityModule) window.WaterQualityModule.openAddQuarterlyModal();
                 }
             },
             'machinery': {
@@ -40024,6 +40455,7 @@ ALTER TABLE IF EXISTS risk_management ALTER COLUMN id TYPE TEXT USING id::text, 
 ALTER TABLE IF EXISTS incident_records ALTER COLUMN id TYPE TEXT USING id::text, ALTER COLUMN id SET DEFAULT gen_random_uuid()::text;
 ALTER TABLE IF EXISTS influent_wastewater ADD COLUMN IF NOT EXISTS groundwater_used NUMERIC(12, 2) DEFAULT 0.00;
 ALTER TABLE IF EXISTS preliminary_water_quality ADD COLUMN IF NOT EXISTS image_url TEXT;
+ALTER TABLE IF EXISTS quarterly_water_quality ADD COLUMN IF NOT EXISTS tds_tap NUMERIC(8, 2) DEFAULT 0.00;
 ALTER TABLE IF EXISTS quarterly_water_quality ADD COLUMN IF NOT EXISTS lab_report_file TEXT;
 ALTER TABLE IF EXISTS quarterly_water_quality ADD COLUMN IF NOT EXISTS image_url TEXT;
 ALTER TABLE IF EXISTS quarterly_water_quality ADD COLUMN IF NOT EXISTS file_url TEXT;
@@ -40956,7 +41388,7 @@ WHERE EXTRACT(DAY FROM recorded_at) = 10 AND EXTRACT(MONTH FROM recorded_at) != 
                 await window.InfluentModule.loadData();
             } else if (key === 'electricity' && window.ElectricityModule) {
                 await window.ElectricityModule.loadData();
-            } else if ((key === 'water-quality' || key === 'water_quality') && window.WaterQualityModule) {
+            } else if ((key === 'water-quality' || key === 'water_quality' || key === 'quarterly-quality' || key === 'quarterly_quality' || key === 'quarterly_water_quality') && window.WaterQualityModule) {
                 await window.WaterQualityModule.loadData();
             } else if (key === 'machinery' && window.MachineryModule) {
                 await window.MachineryModule.loadData();
@@ -41233,6 +41665,66 @@ WHERE EXTRACT(DAY FROM recorded_at) = 10 AND EXTRACT(MONTH FROM recorded_at) != 
                 </div>
             `;
             notesText = 'การบริหารจัดการพลังงานไฟฟ้าในระบบบำบัดน้ำเสียดำเนินการอย่างมีประสิทธิภาพ โดยมีการจัดรอบเดินเครื่องจักรให้สัมพันธ์กับปริมาณน้ำเสียจริง ช่วยควบคุมต้นทุนค่าไฟฟ้าให้อยู่ในงบประมาณที่กำหนด';
+
+        } else if (key.includes('quarterly')) {
+            ribbonIcon = 'fa-microscope';
+            ribbonTitle = 'รายงานสรุปผลตรวจวิเคราะห์คุณภาพน้ำทิ้งประจำไตรมาส (11 พารามิเตอร์ สธ.)';
+            const qData = await loadFresh('quarterly_water_quality', window.WaterQualityModule?.filteredQuarterly?.length ? window.WaterQualityModule.filteredQuarterly : window.WaterQualityModule?.quarterlyList);
+            const count = qData.length;
+            const passCount = qData.filter(x => window.WaterQualityModule && typeof window.WaterQualityModule.isQuarterlyItemPass === 'function' ? window.WaterQualityModule.isQuarterlyItemPass(x) : (x.status === 'ผ่านเกณฑ์มาตรฐาน' || x.status === 'ผ่านเกณฑ์')).length;
+            const passRate = count > 0 ? ((passCount / count) * 100).toFixed(1) : '0.0';
+            const avgQ = (fn, digits = 1) => {
+                let s = 0, n = 0;
+                qData.forEach(x => { const v = parseFloat(fn(x)); if (!isNaN(v)) { s += v; n++; } });
+                return n > 0 ? (s / n).toFixed(digits) : '-';
+            };
+            const avgBod = avgQ(x => x.bod, 1);
+            const avgCod = avgQ(x => x.cod, 1);
+            const avgTss = avgQ(x => x.tss, 1);
+            const avgTds = avgQ(x => {
+                if (x.tds === undefined || x.tds === null || x.tds === '') return NaN;
+                return Math.max(0, parseFloat(x.tds) - (parseFloat(x.tds_tap) || 0));
+            }, 0);
+            kpiHtml = `
+                <div class="doc-kpi-card doc-kpi-green">
+                    <div class="text-[11px] font-bold text-emerald-800">อัตราผ่านมาตรฐาน 11 พารามิเตอร์</div>
+                    <div class="text-xl font-black text-emerald-900 font-mono mt-1">${passRate}%</div>
+                    <div class="text-[10px] text-emerald-700 mt-0.5">ผ่านเกณฑ์ ${passCount.toLocaleString('th-TH')} จาก ${count.toLocaleString('th-TH')} ครั้ง</div>
+                </div>
+                <div class="doc-kpi-card doc-kpi-blue">
+                    <div class="text-[11px] font-bold text-blue-800">ค่าเฉลี่ย BOD (เกณฑ์ &le; 20)</div>
+                    <div class="text-xl font-black text-blue-900 font-mono mt-1">${avgBod} <span class="text-xs font-normal">mg/L</span></div>
+                    <div class="text-[10px] text-blue-700 mt-0.5">ความสกปรกสารอินทรีย์ชีวภาพ</div>
+                </div>
+                <div class="doc-kpi-card doc-kpi-blue">
+                    <div class="text-[11px] font-bold text-blue-800">ค่าเฉลี่ย COD (เกณฑ์ &le; 120)</div>
+                    <div class="text-xl font-black text-blue-900 font-mono mt-1">${avgCod} <span class="text-xs font-normal">mg/L</span></div>
+                    <div class="text-[10px] text-blue-700 mt-0.5">ความต้องการออกซิเจนทางเคมี</div>
+                </div>
+                <div class="doc-kpi-card doc-kpi-green">
+                    <div class="text-[11px] font-bold text-emerald-800">เฉลี่ย TSS / TDS</div>
+                    <div class="text-xl font-black text-emerald-900 font-mono mt-1">${avgTss} / ${avgTds}</div>
+                    <div class="text-[10px] text-emerald-700 mt-0.5">เกณฑ์ TSS &le; 30 | TDS &le; 500 mg/L</div>
+                </div>
+            `;
+            detailHtml = `
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded">
+                    <strong class="text-slate-800">จำนวนครั้งที่ส่งตรวจแล็บ:</strong>
+                    <div class="mt-1 text-purple-700 font-bold">${count.toLocaleString('th-TH')} ครั้ง (ผ่าน ${passCount} ครั้ง)</div>
+                    <div class="text-slate-600 mt-0.5">เกณฑ์มาตรฐานน้ำทิ้งโรงพยาบาล ประเภท ก</div>
+                </div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded">
+                    <strong class="text-slate-800">พารามิเตอร์ที่ตรวจวิเคราะห์:</strong>
+                    <div class="mt-1 text-blue-700 font-bold">ครบ 11 พารามิเตอร์หลัก สธ.</div>
+                    <div class="text-slate-600 mt-0.5">pH, SS, TDS, TSS, TKN, G&amp;O, Sulfide, BOD, COD, TCB, FCB</div>
+                </div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded">
+                    <strong class="text-slate-800">มาตรฐานอ้างอิง:</strong>
+                    <div class="mt-1 text-emerald-700 font-bold">กระทรวงสาธารณสุข &amp; คพ.</div>
+                    <div class="text-slate-600 mt-0.5">ตรวจวิเคราะห์โดยห้องปฏิบัติการที่ได้รับรองมาตรฐาน</div>
+                </div>
+            `;
+            notesText = 'รายงานผลตรวจวิเคราะห์คุณภาพน้ำทิ้งประจำไตรมาสครบ 11 พารามิเตอร์ ตามประกาศมาตรฐานน้ำทิ้งโรงพยาบาล เพื่อเฝ้าระวังประสิทธิภาพระบบบำบัดน้ำเสียและรายงานต่อหน่วยงานกำกับดูแลอย่างต่อเนื่อง';
 
         } else if (key.includes('water') || key.includes('quality')) {
             ribbonIcon = 'fa-flask-vial';
@@ -42155,7 +42647,69 @@ WHERE EXTRACT(DAY FROM recorded_at) = 10 AND EXTRACT(MONTH FROM recorded_at) != 
                 analysisRecommendation = 'ตั้งรอบเวลาการทำงานของเครื่องเติมอากาศให้สัมพันธ์กับโหลดน้ำเสียช่วง Off-Peak เพื่อประหยัดค่าไฟฟ้าสูงสุด';
             }
 
-        // 4. WATER QUALITY MODULE
+        // 4A. QUARTERLY WATER QUALITY MODULE (11 พารามิเตอร์ สธ.)
+        } else if (key.includes('quarterly')) {
+            const qList = getList('quarterly_water_quality', window.WaterQualityModule?.filteredQuarterly?.length ? window.WaterQualityModule.filteredQuarterly : window.WaterQualityModule?.quarterlyList).slice(0, 10);
+
+            tableSectionTitle = 'รายการผลตรวจวิเคราะห์คุณภาพน้ำทิ้งประจำไตรมาส (11 พารามิเตอร์ สธ.)';
+            tableSubtitle = 'Quarterly Laboratory Effluent Quality Analysis (11 MOPH Parameters)';
+            tableHeadersHtml = `
+                <th class="text-center w-10">#</th>
+                <th class="text-left">วันที่เก็บตัวอย่าง</th>
+                <th class="text-left">จุดเก็บตัวอย่าง</th>
+                <th class="text-center">pH</th>
+                <th class="text-center">BOD / COD</th>
+                <th class="text-center">SS / TSS / TDS</th>
+                <th class="text-center">TKN / G&amp;O / S</th>
+                <th class="text-center">TCB / FCB</th>
+                <th class="text-center">สถานะมาตรฐาน</th>
+                <th class="text-left">ผู้ตรวจสอบ</th>
+            `;
+
+            if (qList.length === 0) {
+                tableRowsHtml = '<tr><td colspan="10" class="text-center py-6 text-slate-400">ยังไม่มีข้อมูลผลตรวจวิเคราะห์ประจำไตรมาสในฐานข้อมูล</td></tr>';
+                analysisTrend = 'ยังไม่มีข้อมูลผลตรวจวิเคราะห์คุณภาพน้ำทิ้งประจำไตรมาส';
+                analysisPerformance = '-';
+                analysisRecommendation = 'ดำเนินการเก็บตัวอย่างน้ำทิ้งส่งตรวจวิเคราะห์ห้องปฏิบัติการตามรอบไตรมาส';
+            } else {
+                let passCnt = 0;
+                const fmtV = (v, d = 1) => (v !== undefined && v !== null && v !== '' && !isNaN(parseFloat(v))) ? parseFloat(v).toFixed(d) : '-';
+                tableRowsHtml = qList.map((item, idx) => {
+                    const isPass = window.WaterQualityModule && typeof window.WaterQualityModule.isQuarterlyItemPass === 'function'
+                        ? window.WaterQualityModule.isQuarterlyItemPass(item)
+                        : (item.status === 'ผ่านเกณฑ์มาตรฐาน' || item.status === 'ผ่านเกณฑ์');
+                    if (isPass) passCnt++;
+                    const point = this.escapeHtml(item.sampling_point || 'จุดปลายท่อออกจากระบบบำบัด');
+                    const inspector = this.escapeHtml(item.inspector || '-');
+                    const goVal = item.go !== undefined ? item.go : item.grease_oil;
+                    const netTdsVal = (item.tds !== undefined && item.tds !== null && item.tds !== '' && !isNaN(parseFloat(item.tds)))
+                        ? Math.max(0, parseFloat(item.tds) - (parseFloat(item.tds_tap) || 0))
+                        : null;
+                    return `
+                        <tr>
+                            <td class="text-center font-mono text-slate-400 font-bold">${idx + 1}</td>
+                            <td class="text-left font-mono text-slate-700">${this.escapeHtml(item.sampling_date || '-')}</td>
+                            <td class="text-left text-slate-600 truncate max-w-[140px]" title="${point}">${point}</td>
+                            <td class="text-center font-mono text-slate-700">${fmtV(item.ph, 2)}</td>
+                            <td class="text-center font-mono font-bold text-blue-700">${fmtV(item.bod, 1)} / ${fmtV(item.cod, 1)}</td>
+                            <td class="text-center font-mono text-slate-700">${fmtV(item.ss, 1)} / ${fmtV(item.tss, 1)} / ${fmtV(netTdsVal, 0)}</td>
+                            <td class="text-center font-mono text-slate-700">${fmtV(item.tkn, 1)} / ${fmtV(goVal, 1)} / ${fmtV(item.sulfide, 2)}</td>
+                            <td class="text-center font-mono text-slate-700">${fmtV(item.tcb, 0)} / ${fmtV(item.fcb, 0)}</td>
+                            <td class="text-center"><span class="${isPass ? 'badge-doc-pass' : 'badge-doc-fail'}"><i class="fa-solid ${isPass ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i> ${isPass ? 'ผ่านเกณฑ์' : 'ไม่ผ่านเกณฑ์'}</span></td>
+                            <td class="text-left text-slate-700">${inspector}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                const rate = ((passCnt / qList.length) * 100).toFixed(1);
+                analysisTrend = `ผลการส่งตรวจวิเคราะห์ห้องแล็บประจำไตรมาส ${qList.length} ครั้งล่าสุด ผ่านเกณฑ์มาตรฐาน ${passCnt} ครั้ง (${rate}%)`;
+                analysisPerformance = `ประเมินผลครบทั้ง 11 พารามิเตอร์ตามเกณฑ์มาตรฐานกระทรวงสาธารณสุข (pH, SS, TDS, TSS, TKN, G&O, Sulfide, BOD, COD, TCB, FCB)`;
+                analysisRecommendation = passCnt < qList.length
+                    ? 'ตรวจสอบพารามิเตอร์ที่เกินค่ามาตรฐาน ปรับสมดุลระบบเติมอากาศและการเติมคลอรีนฆ่าเชื้อ พร้อมเก็บตัวอย่างตรวจซ้ำเพื่อติดตามผล'
+                    : 'รักษามาตรฐานการเดินระบบบำบัดและรอบการส่งตรวจวิเคราะห์ประจำไตรมาสอย่างสม่ำเสมอ';
+            }
+
+        // 4B. WATER QUALITY MODULE (PRELIMINARY)
         } else if (key.includes('water') || key.includes('quality')) {
             const wqList = getList('preliminary_water_quality', window.WaterQualityModule?.filteredPrelim?.length ? window.WaterQualityModule.filteredPrelim : window.WaterQualityModule?.prelimList).slice(0, 7);
 
@@ -42729,6 +43283,8 @@ WHERE EXTRACT(DAY FROM recorded_at) = 10 AND EXTRACT(MONTH FROM recorded_at) != 
             return window.InfluentModule.exportExcel();
         } else if (key === 'electricity' && window.ElectricityModule && window.ElectricityModule.exportExcel) {
             return window.ElectricityModule.exportExcel();
+        } else if ((key === 'quarterly-quality' || key === 'quarterly-water-quality') && window.WaterQualityModule && window.WaterQualityModule.exportQuarterlyExcel) {
+            return window.WaterQualityModule.exportQuarterlyExcel();
         } else if ((key === 'water-quality' || key === 'water_quality') && window.WaterQualityModule && window.WaterQualityModule.exportExcel) {
             return window.WaterQualityModule.exportExcel();
         } else if (key === 'machinery' && window.MachineryModule && window.MachineryModule.exportExcel) {
@@ -42746,6 +43302,7 @@ WHERE EXTRACT(DAY FROM recorded_at) = 10 AND EXTRACT(MONTH FROM recorded_at) != 
             'influent': 'influent_wastewater',
             'electricity': 'electricity_consumption',
             'water-quality': 'preliminary_water_quality',
+            'quarterly-quality': 'quarterly_water_quality',
             'machinery': 'machinery_inspection',
             'maintenance': 'maintenance_records',
             'equipment-ref': 'equipment_ref',
@@ -42791,6 +43348,8 @@ WHERE EXTRACT(DAY FROM recorded_at) = 10 AND EXTRACT(MONTH FROM recorded_at) != 
             return window.InfluentModule.exportCSV();
         } else if (key === 'electricity' && window.ElectricityModule && window.ElectricityModule.exportCSV) {
             return window.ElectricityModule.exportCSV();
+        } else if ((key === 'quarterly-quality' || key === 'quarterly-water-quality') && window.WaterQualityModule && window.WaterQualityModule.exportQuarterlyCSV) {
+            return window.WaterQualityModule.exportQuarterlyCSV();
         } else if ((key === 'water-quality' || key === 'water_quality') && window.WaterQualityModule && window.WaterQualityModule.exportCSV) {
             return window.WaterQualityModule.exportCSV();
         } else if (key === 'machinery' && window.MachineryModule && window.MachineryModule.exportCSV) {
@@ -42808,6 +43367,7 @@ WHERE EXTRACT(DAY FROM recorded_at) = 10 AND EXTRACT(MONTH FROM recorded_at) != 
             'influent': 'influent_wastewater',
             'electricity': 'electricity_consumption',
             'water-quality': 'preliminary_water_quality',
+            'quarterly-quality': 'quarterly_water_quality',
             'machinery': 'machinery_inspection',
             'maintenance': 'maintenance_records',
             'equipment-ref': 'equipment_ref',
@@ -42868,6 +43428,12 @@ WHERE EXTRACT(DAY FROM recorded_at) = 10 AND EXTRACT(MONTH FROM recorded_at) != 
 
     async clearModuleData(moduleKey) {
         const key = String(moduleKey || '').toLowerCase().replace(/_/g, '-');
+        if (key === 'quarterly-quality' || key === 'quarterly-water-quality') {
+            if (window.WaterQualityModule && typeof window.WaterQualityModule.clearQuarterlyData === 'function') {
+                return window.WaterQualityModule.clearQuarterlyData();
+            }
+            return;
+        }
         if (key === 'backup-restore') {
             if (window.ExportImportModule && typeof window.ExportImportModule.clearBackupHistory === 'function') {
                 return window.ExportImportModule.clearBackupHistory();
@@ -42886,6 +43452,7 @@ WHERE EXTRACT(DAY FROM recorded_at) = 10 AND EXTRACT(MONTH FROM recorded_at) != 
             'influent': 'influent_wastewater',
             'electricity': 'electricity_consumption',
             'water-quality': 'preliminary_water_quality',
+            'quarterly-quality': 'quarterly_water_quality',
             'machinery': 'machinery_inspection',
             'maintenance': 'maintenance_records',
             'equipment-ref': 'equipment_ref',

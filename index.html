@@ -7029,6 +7029,17 @@ body.light-theme .sidebar .sidebar-subtitle {
     box-shadow: 0 10px 28px rgba(16, 185, 129, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.2) !important;
 }
 
+/* Gentle static-backdrop visual nudge when clicking outside a data-entry form modal */
+@keyframes modalStaticNudge {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.012); box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.45), 0 25px 50px -12px rgba(0, 0, 0, 0.85); }
+    100% { transform: scale(1); }
+}
+
+.modal-static-nudge {
+    animation: modalStaticNudge 0.28s ease !important;
+}
+
 
 
 
@@ -7309,67 +7320,67 @@ body.light-theme .sidebar .sidebar-subtitle {
 
             <nav class="sidebar-menu">
                 <div class="menu-category">ภาพรวม & ข้อมูลรายงาน</div>
-                <a href="#dashboard" class="nav-link active" data-route="dashboard" onclick="if(window.App){window.App.navigateTo('dashboard');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#dashboard" class="nav-link active" data-route="dashboard">
                     <i class="fa-solid fa-chart-pie"></i>
                     <span>แดชบอร์ด สร. & คาร์บอน</span>
                 </a>
 
                 <div class="menu-category">ลงบันทึกข้อมูลน้ำเสีย</div>
-                <a href="#influent" class="nav-link" data-route="influent" onclick="if(window.App){window.App.navigateTo('influent');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#influent" class="nav-link" data-route="influent">
                     <i class="fa-solid fa-faucet-drip"></i>
                     <span>บันทึกน้ำเสียเข้าระบบ</span>
                 </a>
-                <a href="#electricity" class="nav-link" data-route="electricity" onclick="if(window.App){window.App.navigateTo('electricity');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#electricity" class="nav-link" data-route="electricity">
                     <i class="fa-solid fa-bolt"></i>
                     <span>การใช้พลังงานไฟฟ้า รพ.</span>
                 </a>
-                <a href="#water-quality" class="nav-link" data-route="water-quality" onclick="if(window.App){window.App.navigateTo('water-quality');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#water-quality" class="nav-link" data-route="water-quality">
                     <i class="fa-solid fa-flask-vial"></i>
                     <span>การตรวจคุณภาพน้ำเบื้องต้น</span>
                 </a>
-                <a href="#quarterly-quality" class="nav-link" data-route="quarterly-quality" title="การส่งตัวอย่างน้ำทิ้งตรวจสอบมาตรฐานคุณภาพทุกไตรมาส (11 พารามิเตอร์ สธ.)" style="white-space: normal; line-height: 1.3;" onclick="if(window.App){window.App.navigateTo('quarterly-quality');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#quarterly-quality" class="nav-link" data-route="quarterly-quality" title="การส่งตัวอย่างน้ำทิ้งตรวจสอบมาตรฐานคุณภาพทุกไตรมาส (11 พารามิเตอร์ สธ.)" style="white-space: normal; line-height: 1.3;">
                     <i class="fa-solid fa-microscope shrink-0"></i>
                     <span class="text-[12.5px] leading-snug" style="white-space: normal; overflow: visible; text-overflow: clip;">ผลตรวจคุณภาพน้ำทิ้งประจำไตรมาส</span>
                 </a>
 
                 <div class="menu-category">เครื่องจักร & ซ่อมบำรุง</div>
-                <a href="#machinery" class="nav-link" data-route="machinery" onclick="if(window.App){window.App.navigateTo('machinery');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#machinery" class="nav-link" data-route="machinery">
                     <i class="fa-solid fa-gears"></i>
                     <span>ตรวจระบบเครื่องจักร</span>
                 </a>
-                <a href="#maintenance" class="nav-link" data-route="maintenance" onclick="if(window.App){window.App.navigateTo('maintenance');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#maintenance" class="nav-link" data-route="maintenance">
                     <i class="fa-solid fa-screwdriver-wrench"></i>
                     <span>บันทึกการซ่อมบำรุง</span>
                 </a>
-                <a href="#equipment-ref" class="nav-link" data-route="equipment-ref" onclick="if(window.App){window.App.navigateTo('equipment-ref');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#equipment-ref" class="nav-link" data-route="equipment-ref">
                     <i class="fa-solid fa-list-check"></i>
                     <span>ฐานข้อมูลอ้างอิงอุปกรณ์</span>
                 </a>
 
                 <div class="menu-category">บริหารความเสี่ยง & รายงาน</div>
-                <a href="#risk-incident" class="nav-link" data-route="risk-incident" onclick="if(window.App){window.App.navigateTo('risk-incident');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#risk-incident" class="nav-link" data-route="risk-incident">
                     <i class="fa-solid fa-shield-halved"></i>
                     <span>ความเสี่ยง & เหตุการณ์</span>
                 </a>
-                <a href="#monthly-report" class="nav-link" data-route="monthly-report" onclick="if(window.App){window.App.navigateTo('monthly-report');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#monthly-report" class="nav-link" data-route="monthly-report">
                     <i class="fa-solid fa-file-invoice"></i>
                     <span>รายงานสรุปรายเดือน</span>
                 </a>
-                <a href="#documents" class="nav-link" data-route="documents" onclick="if(window.App){window.App.navigateTo('documents');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#documents" class="nav-link" data-route="documents">
                     <i class="fa-solid fa-folder-open"></i>
                     <span>คลังรายงาน & คู่มือ SOP</span>
                 </a>
-                <a href="#certificates" class="nav-link" data-route="certificates" onclick="if(window.App){window.App.navigateTo('certificates');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#certificates" class="nav-link" data-route="certificates">
                     <i class="fa-solid fa-award"></i>
                     <span>เอกสารใบประกาศ</span>
                 </a>
 
                 <div class="menu-category admin-only-menu">การจัดการข้อมูล & การตั้งค่า (Admin)</div>
-                <a href="#users-admin" class="nav-link admin-only-menu" data-route="users-admin" onclick="if(window.App){window.App.navigateTo('users-admin');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#users-admin" class="nav-link admin-only-menu" data-route="users-admin">
                     <i class="fa-solid fa-users-gear"></i>
                     <span>จัดการผู้ใช้ & สิทธิ์</span>
                 </a>
-                <a href="#backup-restore" class="nav-link admin-only-menu" data-route="backup-restore" onclick="if(window.App){window.App.navigateTo('backup-restore');}if(window.innerWidth<1024&&window.toggleSidebar){window.toggleSidebar(false);}">
+                <a href="#backup-restore" class="nav-link admin-only-menu" data-route="backup-restore">
                     <i class="fa-solid fa-database"></i>
                     <span>สำรองข้อมูล / กู้คืน</span>
                 </a>
@@ -7380,7 +7391,7 @@ body.light-theme .sidebar .sidebar-subtitle {
                     <div class="dev-label">พัฒนาโดย</div>
                     <div class="dev-name">นายแสงตะวัน ชาวเขา</div>
                 </div>
-                <button type="button" id="btn-sidebar-logout" class="btn-sidebar-logout" onclick="window.App ? window.App.handleLogout() : null" title="ออกจากระบบ">
+                <button type="button" id="btn-sidebar-logout" class="btn-sidebar-logout" title="ออกจากระบบ">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
                     <span>ออกจากระบบ</span>
                 </button>
@@ -12371,7 +12382,7 @@ body.light-theme .sidebar .sidebar-subtitle {
         <div class="modal-dialog modal-lg">
             <div class="modal-header">
                 <h3 class="modal-title" id="modal-maintenance-title">บันทึกงานซ่อมบำรุง</h3>
-                <button class="modal-close">&times;</button>
+                <button type="button" class="modal-close">&times;</button>
             </div>
             <form id="form-maintenance">
                 <div class="modal-body">
@@ -12518,7 +12529,7 @@ body.light-theme .sidebar .sidebar-subtitle {
         <div class="modal-dialog">
             <div class="modal-header">
                 <h3 class="modal-title" id="modal-risk-title">รายการบริหารความเสี่ยง</h3>
-                <button class="modal-close">&times;</button>
+                <button type="button" class="modal-close">&times;</button>
             </div>
             <form id="form-risk">
                 <div class="modal-body">
@@ -12648,7 +12659,7 @@ body.light-theme .sidebar .sidebar-subtitle {
         <div class="modal-dialog">
             <div class="modal-header">
                 <h3 class="modal-title" id="modal-incident-title">บันทึกเหตุการณ์ผิดปกติ</h3>
-                <button class="modal-close">&times;</button>
+                <button type="button" class="modal-close">&times;</button>
             </div>
             <form id="form-incident">
                 <div class="modal-body">
@@ -12762,7 +12773,7 @@ body.light-theme .sidebar .sidebar-subtitle {
         <div class="modal-dialog modal-lg">
             <div class="modal-header">
                 <h3 class="modal-title" id="modal-monthly-title"><i class="fa-solid fa-file-invoice text-emerald-400"></i> สร้างรายงานสรุปรายเดือน</h3>
-                <button class="modal-close">&times;</button>
+                <button type="button" class="modal-close">&times;</button>
             </div>
             <form id="form-monthly-report">
                 <div class="modal-body">
@@ -12889,7 +12900,7 @@ body.light-theme .sidebar .sidebar-subtitle {
         <div class="modal-dialog modal-lg">
             <div class="modal-header">
                 <h3 class="modal-title" id="modal-equipment-title">จัดการข้อมูลอุปกรณ์อ้างอิง</h3>
-                <button class="modal-close">&times;</button>
+                <button type="button" class="modal-close">&times;</button>
             </div>
             <form id="form-equipment-ref">
                 <div class="modal-body space-y-3">
@@ -13039,7 +13050,7 @@ body.light-theme .sidebar .sidebar-subtitle {
                 <h3 class="modal-title text-rose-400 font-bold flex items-center gap-2" id="modal-doc-report-title">
                     <i class="fa-solid fa-pen text-rose-400"></i> แก้ไขข้อมูลไฟล์รายงาน
                 </h3>
-                <button class="modal-close">&times;</button>
+                <button type="button" class="modal-close">&times;</button>
             </div>
             <form id="form-doc-report">
                 <div class="modal-body space-y-3.5">
@@ -13162,70 +13173,137 @@ body.light-theme .sidebar .sidebar-subtitle {
             <form id="form-certificate">
                 <div class="modal-body space-y-3.5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                        <div class="form-group">
+                        <div class="form-group mb-0">
                             <label class="form-label">เลขที่ใบประกาศ / เลขทะเบียน</label>
                             <input type="text" id="cert-form-code" class="form-control font-mono" placeholder="เช่น GC-2569-001">
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">ประเภทใบประกาศ <span class="required">*</span></label>
-                            <select id="cert-form-category" class="form-control" required>
-                                <option value="ใบประกาศมาตรฐาน GREEN & CLEAN Hospital">ใบประกาศมาตรฐาน GREEN &amp; CLEAN Hospital</option>
-                                <option value="ใบรับรองผู้ควบคุมระบบบำบัดน้ำเสีย">ใบรับรองผู้ควบคุมระบบบำบัดน้ำเสีย</option>
-                                <option value="ใบประกาศนียบัตรการอบรม / สัมมนา">ใบประกาศนียบัตรการอบรม / สัมมนา</option>
-                                <option value="ใบรับรองคุณภาพน้ำทิ้ง / ห้องปฏิบัติการ">ใบรับรองคุณภาพน้ำทิ้ง / ห้องปฏิบัติการ</option>
-                                <option value="รางวัลและเกียรติบัตรด้านสิ่งแวดล้อม">รางวัลและเกียรติบัตรด้านสิ่งแวดล้อม</option>
-                                <option value="ใบอนุญาต / เอกสารรับรองอื่นๆ">ใบอนุญาต / เอกสารรับรองอื่นๆ</option>
-                            </select>
+                        <div class="form-group mb-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="form-label mb-0">ประเภทใบประกาศ <span class="required">*</span></label>
+                                <button type="button" id="btn-quick-add-cert-cat" class="text-xs text-amber-400 hover:text-amber-300 font-semibold inline-flex items-center gap-1 transition cursor-pointer hover:underline bg-transparent border-0 p-0" title="เพิ่มประเภทใบประกาศใหม่">
+                                    <i class="fa-solid fa-plus-circle"></i> <span>เพิ่มประเภท</span>
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <div class="relative flex-1 min-w-0">
+                                    <select id="cert-form-category" class="form-control" required>
+                                        <option value="ใบประกาศมาตรฐาน GREEN & CLEAN Hospital">ใบประกาศมาตรฐาน GREEN &amp; CLEAN Hospital</option>
+                                        <option value="ใบรับรองผู้ควบคุมระบบบำบัดน้ำเสีย">ใบรับรองผู้ควบคุมระบบบำบัดน้ำเสีย</option>
+                                        <option value="ใบประกาศนียบัตรการอบรม / สัมมนา">ใบประกาศนียบัตรการอบรม / สัมมนา</option>
+                                        <option value="ใบรับรองคุณภาพน้ำทิ้ง / ห้องปฏิบัติการ">ใบรับรองคุณภาพน้ำทิ้ง / ห้องปฏิบัติการ</option>
+                                        <option value="รางวัลและเกียรติบัตรด้านสิ่งแวดล้อม">รางวัลและเกียรติบัตรด้านสิ่งแวดล้อม</option>
+                                        <option value="ใบอนุญาต / เอกสารรับรองอื่นๆ">ใบอนุญาต / เอกสารรับรองอื่นๆ</option>
+                                    </select>
+                                </div>
+                                <button type="button" id="btn-quick-add-cert-cat-icon" class="btn btn-secondary px-2.5 py-2 text-xs text-amber-300 hover:text-white hover:bg-amber-600/30 border border-amber-500/40 rounded-lg shrink-0 transition cursor-pointer" title="เพิ่มประเภทใบประกาศใหม่">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group mb-0">
                         <label class="form-label">ชื่อใบประกาศ / เกียรติบัตร / ใบรับรอง <span class="required">*</span></label>
                         <input type="text" id="cert-form-title" class="form-control" required placeholder="เช่น ใบประกาศเกียรติคุณผ่านเกณฑ์มาตรฐาน GREEN & CLEAN Hospital ระดับดีเยี่ยม ประจำปี 2569">
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                        <div class="form-group">
+                        <div class="form-group mb-0">
                             <label class="form-label">หน่วยงานที่ออกใบประกาศ <span class="required">*</span></label>
-                            <input type="text" id="cert-form-issuing-org" class="form-control" required placeholder="เช่น กรมอนามัย กระทรวงสาธารณสุข" value="กรมอนามัย กระทรวงสาธารณสุข">
+                            <input type="text" id="cert-form-issuing-org" list="cert-issuing-org-list" class="form-control" required placeholder="เช่น กรมอนามัย กระทรวงสาธารณสุข" value="กรมอนามัย กระทรวงสาธารณสุข">
+                            <datalist id="cert-issuing-org-list">
+                                <option value="กรมอนามัย กระทรวงสาธารณสุข"></option>
+                                <option value="กรมควบคุมมลพิษ กระทรวงทรัพยากรธรรมชาติและสิ่งแวดล้อม"></option>
+                                <option value="กรมโรงงานอุตสาหกรรม"></option>
+                                <option value="สำนักงานสาธารณสุขจังหวัดอุบลราชธานี"></option>
+                                <option value="องค์การบริหารจัดการก๊าซเรือนกระจก (องค์การมหาชน) - อบก."></option>
+                                <option value="สถาบันรับรองคุณภาพสถานพยาบาล (องค์การมหาชน) - สรพ."></option>
+                            </datalist>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-0">
                             <label class="form-label">ผู้ได้รับ / หน่วยงานที่ได้รับ <span class="required">*</span></label>
                             <input type="text" id="cert-form-recipient" class="form-control" required placeholder="เช่น โรงพยาบาล ๕๐ พรรษา มหาวชิราลงกรณ" value="โรงพยาบาล ๕๐ พรรษา มหาวชิราลงกรณ">
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                        <div class="form-group">
-                            <label class="form-label">วันที่ออกใบประกาศ <span class="required">*</span></label>
-                            <input type="date" id="cert-form-issue-date" class="form-control font-mono" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">วันหมดอายุ <span class="text-[11px] text-slate-400 font-normal">(เว้นว่างได้หากไม่มีวันหมดอายุ)</span></label>
-                            <input type="date" id="cert-form-expiry-date" class="form-control font-mono">
+                    <!-- วันที่ออกใบประกาศ & วันหมดอายุ พร้อมแสดง พ.ศ. และปุ่มเลือกอายุใบประกาศด่วน -->
+                    <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2.5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="form-group mb-0">
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="form-label mb-0">วันที่ออกใบประกาศ <span class="required">*</span></label>
+                                    <button type="button" id="btn-cert-issue-today" class="text-[10.5px] px-2 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/35 transition cursor-pointer">
+                                        <i class="fa-regular fa-calendar-check mr-1"></i>วันนี้
+                                    </button>
+                                </div>
+                                <input type="date" id="cert-form-issue-date" class="form-control font-mono" required>
+                                <div id="cert-issue-thai-preview" class="text-[11px] text-emerald-300/90 mt-1 font-medium"></div>
+                            </div>
+                            <div class="form-group mb-0">
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="form-label mb-0">วันหมดอายุ <span class="text-[10.5px] text-slate-400 font-normal">(เว้นว่าง = ตลอดชีพ)</span></label>
+                                    <button type="button" id="btn-cert-expiry-clear" class="text-[10.5px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer" title="ตั้งค่าไม่มีวันหมดอายุ (ตลอดชีพ)">
+                                        <i class="fa-solid fa-infinity mr-1 text-cyan-400"></i>ตลอดชีพ
+                                    </button>
+                                </div>
+                                <input type="date" id="cert-form-expiry-date" class="form-control font-mono">
+                                <div class="flex items-center gap-1 flex-wrap mt-1.5">
+                                    <span class="text-[10px] text-slate-400 mr-0.5">ตั้งอายุ:</span>
+                                    <button type="button" class="btn-cert-duration text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 cursor-pointer" data-years="1">+1 ปี</button>
+                                    <button type="button" class="btn-cert-duration text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 cursor-pointer" data-years="2">+2 ปี</button>
+                                    <button type="button" class="btn-cert-duration text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 cursor-pointer" data-years="3">+3 ปี</button>
+                                    <button type="button" class="btn-cert-duration text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 cursor-pointer" data-years="5">+5 ปี</button>
+                                </div>
+                                <div id="cert-expiry-thai-preview" class="text-[11px] text-cyan-300/90 mt-1 font-medium"></div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                        <div class="form-group">
-                            <label class="form-label">ระดับรางวัล / ผลการประเมิน</label>
-                            <select id="cert-form-award-level" class="form-control">
-                                <option value="ระดับดีเยี่ยม (Challenge)">ระดับดีเยี่ยม (Challenge)</option>
-                                <option value="ระดับดีมาก" selected>ระดับดีมาก</option>
-                                <option value="ระดับดี">ระดับดี</option>
-                                <option value="ผ่านเกณฑ์มาตรฐาน">ผ่านเกณฑ์มาตรฐาน</option>
-                                <option value="ขึ้นทะเบียนถูกต้องตามกฎหมาย">ขึ้นทะเบียนถูกต้องตามกฎหมาย</option>
-                                <option value="ผ่านการอบรม / พัฒนาศักยภาพ">ผ่านการอบรม / พัฒนาศักยภาพ</option>
-                            </select>
+                        <div class="form-group mb-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="form-label mb-0">ระดับรางวัล / ผลการประเมิน</label>
+                                <button type="button" id="btn-quick-add-cert-award" class="text-xs text-cyan-400 hover:text-cyan-300 font-semibold inline-flex items-center gap-1 transition cursor-pointer hover:underline bg-transparent border-0 p-0" title="เพิ่มระดับรางวัล / ผลการประเมินใหม่">
+                                    <i class="fa-solid fa-plus-circle"></i> <span>เพิ่มระดับรางวัล</span>
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <div class="relative flex-1 min-w-0">
+                                    <select id="cert-form-award-level" class="form-control">
+                                        <option value="ระดับดีเยี่ยม (Challenge)">ระดับดีเยี่ยม (Challenge)</option>
+                                        <option value="ระดับดีมาก" selected>ระดับดีมาก</option>
+                                        <option value="ระดับดี">ระดับดี</option>
+                                        <option value="ผ่านเกณฑ์มาตรฐาน">ผ่านเกณฑ์มาตรฐาน</option>
+                                        <option value="ขึ้นทะเบียนถูกต้องตามกฎหมาย">ขึ้นทะเบียนถูกต้องตามกฎหมาย</option>
+                                        <option value="ผ่านการอบรม / พัฒนาศักยภาพ">ผ่านการอบรม / พัฒนาศักยภาพ</option>
+                                    </select>
+                                </div>
+                                <button type="button" id="btn-quick-add-cert-award-icon" class="btn btn-secondary px-2.5 py-2 text-xs text-cyan-300 hover:text-white hover:bg-cyan-600/30 border border-cyan-500/40 rounded-lg shrink-0 transition cursor-pointer" title="เพิ่มระดับรางวัล / ผลการประเมินใหม่">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">สถานะใบประกาศ</label>
-                            <select id="cert-form-status" class="form-control">
-                                <option value="มีผลบังคับใช้" selected>มีผลบังคับใช้</option>
-                                <option value="ไม่มีวันหมดอายุ">ไม่มีวันหมดอายุ (ตลอดชีพ)</option>
-                                <option value="ใกล้หมดอายุ">ใกล้หมดอายุ</option>
-                                <option value="หมดอายุแล้ว">หมดอายุแล้ว</option>
-                            </select>
+                        <div class="form-group mb-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="form-label mb-0">สถานะใบประกาศ</label>
+                                <button type="button" id="btn-quick-add-cert-status" class="text-xs text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1 transition cursor-pointer hover:underline bg-transparent border-0 p-0" title="เพิ่มสถานะใบประกาศใหม่">
+                                    <i class="fa-solid fa-plus-circle"></i> <span>เพิ่มสถานะ</span>
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <div class="relative flex-1 min-w-0">
+                                    <select id="cert-form-status" class="form-control">
+                                        <option value="มีผลบังคับใช้" selected>มีผลบังคับใช้</option>
+                                        <option value="ไม่มีวันหมดอายุ">ไม่มีวันหมดอายุ (ตลอดชีพ)</option>
+                                        <option value="ใกล้หมดอายุ">ใกล้หมดอายุ</option>
+                                        <option value="หมดอายุแล้ว">หมดอายุแล้ว</option>
+                                        <option value="อยู่ระหว่างดำเนินการต่ออายุ">อยู่ระหว่างดำเนินการต่ออายุ</option>
+                                    </select>
+                                </div>
+                                <button type="button" id="btn-quick-add-cert-status-icon" class="btn btn-secondary px-2.5 py-2 text-xs text-emerald-300 hover:text-white hover:bg-emerald-600/30 border border-emerald-500/40 rounded-lg shrink-0 transition cursor-pointer" title="เพิ่มสถานะใบประกาศใหม่">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -13307,7 +13385,7 @@ body.light-theme .sidebar .sidebar-subtitle {
                 <h3 class="modal-title text-emerald-400 font-bold flex items-center gap-2" id="modal-doc-manual-title">
                     <i class="fa-solid fa-book text-emerald-400"></i> คู่มือระบบบำบัดน้ำเสีย (SOP)
                 </h3>
-                <button class="modal-close">&times;</button>
+                <button type="button" class="modal-close">&times;</button>
             </div>
             <form id="form-doc-manual">
                 <div class="modal-body space-y-3.5">
@@ -13414,7 +13492,7 @@ body.light-theme .sidebar .sidebar-subtitle {
                 <h5 id="modal-user-title" class="modal-title text-base font-bold text-white flex items-center gap-2">
                     <i class="fa-solid fa-user-plus text-emerald-400"></i> เพิ่มผู้ใช้งานระบบใหม่
                 </h5>
-                <button type="button" class="btn-close" onclick="window.App && window.App.closeModal('modal-user-admin')"></button>
+                <button type="button" class="btn-close modal-close" data-modal-close></button>
             </div>
             <form id="form-user-admin">
                 <div class="modal-body space-y-4 py-4">
@@ -13512,7 +13590,7 @@ body.light-theme .sidebar .sidebar-subtitle {
                     </div>
                 </div>
                 <div class="modal-footer flex items-center justify-end gap-2">
-                    <button type="button" class="btn btn-secondary" onclick="window.App && window.App.closeModal('modal-user-admin')">ยกเลิก</button>
+                    <button type="button" class="btn btn-secondary" data-modal-close>ยกเลิก</button>
                     <button type="submit" class="btn btn-primary bg-emerald-600 hover:bg-emerald-500 border-emerald-500 text-white font-bold flex items-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i>
                         <span>บันทึกผู้ใช้งาน</span>
@@ -13534,7 +13612,7 @@ body.light-theme .sidebar .sidebar-subtitle {
                         <span class="text-xs text-slate-400">Real-time Connection Monitor</span>
                     </div>
                 </div>
-                <button class="modal-close">&times;</button>
+                <button type="button" class="modal-close">&times;</button>
             </div>
 
             <form id="form-supabase-settings">
@@ -13741,7 +13819,7 @@ body.light-theme .sidebar .sidebar-subtitle {
                         <span class="text-xs text-slate-400">จัดการการบันทึกอัตโนมัติประจำวัน, ระบบ Windows Background Task และค่าเฉลี่ยสัดส่วนรายแผนก</span>
                     </div>
                 </div>
-                <button class="modal-close">&times;</button>
+                <button type="button" class="modal-close">&times;</button>
             </div>
             <div class="modal-body p-4 sm:p-6">
                 <!-- Navigation Tabs -->
@@ -13843,7 +13921,7 @@ body.light-theme .sidebar .sidebar-subtitle {
          SMART AUTO-RECORD GENERATOR MODAL (v4.0.0)
          Matching exact UI in media_1788746305568.png
          ======================================================================= -->
-    <div id="modal-auto-generator" class="modal-overlay" onclick="if(event.target===this){if(window.closeAutoRecordModal)window.closeAutoRecordModal();else if(window.App)window.App.closeModal('modal-auto-generator');}">
+    <div id="modal-auto-generator" class="modal-overlay">
         <div class="modal-dialog modal-xl auto-modal-dialog bg-[#0f172a]/95 backdrop-blur-2xl border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden max-w-6xl xl:max-w-7xl w-full mx-2 sm:mx-4" style="max-width: min(96vw, 1400px);">
             <!-- Header -->
             <div class="modal-header border-b border-slate-800 p-4 sm:p-5 flex items-center justify-between">
@@ -14677,6 +14755,7 @@ class DataStore {
         this.supabaseClient = null;
         this.isSupabaseConnected = false;
         this.supabaseConnectionError = null;
+        this._syncingTables = new Set();
         this.initPromise = this.init();
     }
 
@@ -15313,11 +15392,16 @@ class DataStore {
                         }
                     } else {
                         const cloudIds = new Set(allRows.map(r => String(r.id)));
+                        const unsyncedLocal = [];
                         for (const loc of pendingLocal) {
                             if (loc.id && !cloudIds.has(String(loc.id))) {
                                 mergedRows.push(loc);
                                 cloudIds.add(String(loc.id));
+                                unsyncedLocal.push(loc);
                             }
+                        }
+                        if (unsyncedLocal.length > 0 && this.supabaseClient) {
+                            setTimeout(() => this.syncPendingRows(tableName), 400);
                         }
                     }
 
@@ -15360,6 +15444,9 @@ class DataStore {
                     // รักษาเฉพาะข้อมูลค้างซิงค์ (_pendingSync) ที่เพิ่งบันทึกแบบออฟไลน์
                     const pendingOnly = (db[tableName] || []).filter(loc => loc && loc._pendingSync === true);
                     if (pendingOnly.length > 0) {
+                        if (this.supabaseClient) {
+                            setTimeout(() => this.syncPendingRows(tableName), 400);
+                        }
                         return pendingOnly;
                     }
                     if (!options.limit) {
@@ -15423,6 +15510,90 @@ class DataStore {
             items = window.App.sortData(items, orderField, sortDirection);
         }
         return items;
+    }
+
+    // ซิงค์รายการที่ค้างอยู่ใน LocalStorage (_pendingSync: true) ขึ้น Supabase Cloud อัตโนมัติ
+    async syncPendingRows(tableName, showToast = false) {
+        if (!this.supabaseClient || !tableName) return { synced: 0, failed: 0 };
+        if (!this._syncingTables) this._syncingTables = new Set();
+        if (this._syncingTables.has(tableName)) return { synced: 0, failed: 0 };
+        this._syncingTables.add(tableName);
+
+        let synced = 0;
+        let failed = 0;
+        let lastError = null;
+        try {
+            const db = this.getLocalDatabase();
+            const rows = Array.isArray(db[tableName]) ? db[tableName] : [];
+            const pending = rows.filter(r => r && r._pendingSync === true);
+            if (pending.length === 0) return { synced: 0, failed: 0 };
+
+            for (const item of pending) {
+                try {
+                    let cloudPayload = this.sanitizeForSupabase(tableName, item);
+                    if (!cloudPayload.id) cloudPayload.id = generateUUID();
+                    let { data, error } = await this.supabaseClient.from(tableName).upsert([cloudPayload], { onConflict: 'id' }).select();
+
+                    let retryCount = 0;
+                    while (error && error.message && retryCount < 10) {
+                        const colMatch = error.message.match(/Could not find the '([^']+)' column/i)
+                                      || error.message.match(/column "([^"]+)" of relation "[^"]+" does not exist/i);
+                        if (colMatch && colMatch[1] && cloudPayload[colMatch[1]] !== undefined) {
+                            delete cloudPayload[colMatch[1]];
+                            retryCount++;
+                            const retryRes = await this.supabaseClient.from(tableName).upsert([cloudPayload], { onConflict: 'id' }).select();
+                            data = retryRes.data;
+                            error = retryRes.error;
+                        } else {
+                            break;
+                        }
+                    }
+
+                    if (!error) {
+                        const savedRow = (data && data[0]) ? { ...data[0] } : { ...item };
+                        delete savedRow._pendingSync;
+                        const freshDb = this.getLocalDatabase();
+                        const list = Array.isArray(freshDb[tableName]) ? freshDb[tableName] : [];
+                        const idx = list.findIndex(x => String(x.id) === String(item.id));
+                        if (idx >= 0) list[idx] = savedRow;
+                        freshDb[tableName] = list;
+                        this.saveLocalDatabase(freshDb);
+                        synced++;
+                        console.log(`[AutoSync] Synced pending row ${item.id} in ${tableName} to Supabase Cloud`);
+                    } else {
+                        failed++;
+                        lastError = error.message || JSON.stringify(error);
+                    }
+                } catch (e) {
+                    failed++;
+                    lastError = e.message;
+                }
+            }
+
+            if (synced > 0) {
+                if (tableName === 'certificates' && window.CertificatesModule && typeof window.CertificatesModule.renderTable === 'function') {
+                    window.CertificatesModule.items = (this.getLocalDatabase()[tableName] || []);
+                    window.CertificatesModule.applyFilters();
+                } else if (tableName === 'inflow_bed_occupancy' && window.InfluentMethodsModule && typeof window.InfluentMethodsModule.loadBedData === 'function') {
+                    window.InfluentMethodsModule.renderBedTable && window.InfluentMethodsModule.renderBedTable();
+                } else if (tableName === 'inflow_basin_volume' && window.InfluentMethodsModule && typeof window.InfluentMethodsModule.loadBasinData === 'function') {
+                    window.InfluentMethodsModule.renderBasinTable && window.InfluentMethodsModule.renderBasinTable();
+                }
+                if (showToast && window.Swal) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: `ซิงค์ข้อมูลขึ้น Supabase สำเร็จ ${synced} รายการ`,
+                        timer: 1800,
+                        showConfirmButton: false,
+                        toast: true,
+                        position: 'top-end'
+                    });
+                }
+            }
+            return { synced, failed, error: lastError };
+        } finally {
+            this._syncingTables.delete(tableName);
+        }
     }
 
     // ดึงข้อมูลล่าสุดของมิเตอร์น้ำ (จำกัด 5 แถวล่าสุดเพื่อความเร็วสูงสุด)
@@ -23043,6 +23214,7 @@ class InfluentMethodsModule {
             input: 'text',
             inputPlaceholder: 'เช่น หอผู้ป่วยในชั้น 4 อาคารใหม่',
             showCancelButton: true,
+            allowOutsideClick: false,
             confirmButtonText: 'เพิ่มรายการ',
             cancelButtonText: 'ยกเลิก',
             confirmButtonColor: '#10b981',
@@ -23099,6 +23271,7 @@ class InfluentMethodsModule {
             input: 'text',
             inputPlaceholder: 'เช่น บ่อพักน้ำเสียอาคารซักฟอก (บ่อที่ 2)',
             showCancelButton: true,
+            allowOutsideClick: false,
             confirmButtonText: 'เพิ่มรายการ',
             cancelButtonText: 'ยกเลิก',
             confirmButtonColor: '#06b6d4',
@@ -23674,12 +23847,18 @@ class InfluentMethodsModule {
             if (res && res.savedSupabase) {
                 Swal.fire({ icon: 'success', title: 'บันทึกข้อมูลอิงอัตราครองเตียงลง Supabase สำเร็จ', timer: 1500, showConfirmButton: false, toast: true, position: 'top-end' });
             } else if (res && res.error) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'บันทึกไว้ในเครื่องแล้ว (รอสร้างตารางบน Supabase)',
-                    html: `<div class="text-xs text-left">Supabase แจ้งว่า: <code class="text-amber-300">${this._esc(res.error)}</code><br>กรุณารันคำสั่ง SQL สร้างตาราง <code>inflow_bed_occupancy</code> ใน Supabase SQL Editor</div>`,
-                    confirmButtonColor: '#10b981'
-                });
+                if (window.App && typeof window.App.showSupabaseSaveWarning === 'function') {
+                    window.App.showSupabaseSaveWarning('inflow_bed_occupancy', res.error);
+                } else {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'บันทึกไว้ในเครื่องแล้ว (รอปลดล็อกสิทธิ์ Supabase)',
+                        text: res.error,
+                        confirmButtonColor: '#10b981',
+                        background: '#0c1322',
+                        color: '#f8fafc'
+                    });
+                }
             } else {
                 Swal.fire({ icon: 'success', title: 'บันทึกข้อมูลสำเร็จ', timer: 1400, showConfirmButton: false, toast: true, position: 'top-end' });
             }
@@ -24188,12 +24367,18 @@ class InfluentMethodsModule {
             if (res && res.savedSupabase) {
                 Swal.fire({ icon: 'success', title: 'บันทึกข้อมูลวัดขนาดบ่อลง Supabase สำเร็จ', timer: 1500, showConfirmButton: false, toast: true, position: 'top-end' });
             } else if (res && res.error) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'บันทึกไว้ในเครื่องแล้ว (รอสร้างตารางบน Supabase)',
-                    html: `<div class="text-xs text-left">Supabase แจ้งว่า: <code class="text-amber-300">${this._esc(res.error)}</code><br>กรุณารันคำสั่ง SQL สร้างตาราง <code>inflow_basin_volume</code> ใน Supabase SQL Editor</div>`,
-                    confirmButtonColor: '#10b981'
-                });
+                if (window.App && typeof window.App.showSupabaseSaveWarning === 'function') {
+                    window.App.showSupabaseSaveWarning('inflow_basin_volume', res.error);
+                } else {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'บันทึกไว้ในเครื่องแล้ว (รอปลดล็อกสิทธิ์ Supabase)',
+                        text: res.error,
+                        confirmButtonColor: '#10b981',
+                        background: '#0c1322',
+                        color: '#f8fafc'
+                    });
+                }
             } else {
                 Swal.fire({ icon: 'success', title: 'บันทึกข้อมูลสำเร็จ', timer: 1400, showConfirmButton: false, toast: true, position: 'top-end' });
             }
@@ -28357,6 +28542,7 @@ class WaterQualityModule {
             inputLabel: 'ระบุชื่อจุดเก็บตัวอย่าง / จุดส่งตรวจไตรมาสใหม่',
             inputPlaceholder: 'เช่น จุดบ่อสูบน้ำเสียรวม, จุดสระพักน้ำชีวภาพ',
             showCancelButton: true,
+            allowOutsideClick: false,
             confirmButtonText: '<i class="fa-solid fa-plus"></i> เพิ่มจุดตรวจ',
             cancelButtonText: 'ยกเลิก',
             confirmButtonColor: '#8b5cf6',
@@ -28496,6 +28682,7 @@ class WaterQualityModule {
     async promptAddQuarterlyLabUnit() {
         const { value: formVals } = await Swal.fire({
             title: 'เพิ่มหน่วยวิเคราะห์ / ห้องปฏิบัติการใหม่',
+            allowOutsideClick: false,
             html: `
                 <div class="text-left space-y-2.5 text-xs">
                     <div>
@@ -28605,6 +28792,7 @@ class WaterQualityModule {
             inputLabel: 'ระบุชื่อแหล่งที่มาของน้ำทิ้งหรือระบบบำบัด',
             inputPlaceholder: 'เช่น ระบบบำบัดอาคารผู้ป่วยใน, บ่อดักไขมันโรงครัว',
             showCancelButton: true,
+            allowOutsideClick: false,
             confirmButtonText: '<i class="fa-solid fa-plus"></i> เพิ่มแหล่งที่มา',
             cancelButtonText: 'ยกเลิก',
             confirmButtonColor: '#06b6d4',
@@ -39007,15 +39195,321 @@ class CertificatesModule {
         return String(dateStr).slice(0, 10);
     }
 
+    _formatDateLongTH(dateStr) {
+        const s = String(dateStr || '').trim().slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return '';
+        const [yStr, mStr, dStr] = s.split('-');
+        const y = parseInt(yStr, 10);
+        const m = parseInt(mStr, 10);
+        const d = parseInt(dStr, 10);
+        if (isNaN(y) || isNaN(m) || isNaN(d) || m < 1 || m > 12 || d < 1 || d > 31) return '';
+        const months = [
+            'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+            'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+        ];
+        const yearBE = y > 2400 ? y : (y + 543);
+        return `${d} ${months[m - 1]} ${yearBE}`;
+    }
+
+    _getDefaultCategories() {
+        return [
+            'ใบประกาศมาตรฐาน GREEN & CLEAN Hospital',
+            'ใบรับรองผู้ควบคุมระบบบำบัดน้ำเสีย',
+            'ใบประกาศนียบัตรการอบรม / สัมมนา',
+            'ใบรับรองคุณภาพน้ำทิ้ง / ห้องปฏิบัติการ',
+            'รางวัลและเกียรติบัตรด้านสิ่งแวดล้อม',
+            'ใบอนุญาต / เอกสารรับรองอื่นๆ'
+        ];
+    }
+
+    _getDefaultAwardLevels() {
+        return [
+            'ระดับดีเยี่ยม (Challenge)',
+            'ระดับดีมาก',
+            'ระดับดี',
+            'ผ่านเกณฑ์มาตรฐาน',
+            'ขึ้นทะเบียนถูกต้องตามกฎหมาย',
+            'ผ่านการอบรม / พัฒนาศักยภาพ'
+        ];
+    }
+
+    _getDefaultStatuses() {
+        return [
+            'มีผลบังคับใช้',
+            'ไม่มีวันหมดอายุ',
+            'ใกล้หมดอายุ',
+            'หมดอายุแล้ว',
+            'อยู่ระหว่างดำเนินการต่ออายุ'
+        ];
+    }
+
+    _loadCustomList(storageKey) {
+        try {
+            const raw = localStorage.getItem(storageKey);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed.map(x => String(x || '').trim()).filter(Boolean) : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    _saveCustomOption(storageKey, value) {
+        const clean = String(value || '').trim();
+        if (!clean) return false;
+        const current = this._loadCustomList(storageKey);
+        if (!current.includes(clean)) {
+            current.push(clean);
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(current));
+            } catch (e) { /* ignore storage quota */ }
+        }
+        return true;
+    }
+
+    _buildMergedList(defaults, storageKey, itemField) {
+        const seen = new Set();
+        const result = [];
+        const addItem = (val) => {
+            const s = String(val || '').trim();
+            if (s && !seen.has(s)) {
+                seen.add(s);
+                result.push(s);
+            }
+        };
+        defaults.forEach(addItem);
+        this._loadCustomList(storageKey).forEach(addItem);
+        (this.items || []).forEach(item => {
+            if (item && item[itemField]) addItem(item[itemField]);
+        });
+        return result;
+    }
+
+    getCategoriesList() {
+        return this._buildMergedList(this._getDefaultCategories(), 'wwtp_cert_categories', 'category');
+    }
+
+    getAwardLevelsList() {
+        return this._buildMergedList(this._getDefaultAwardLevels(), 'wwtp_cert_award_levels', 'award_level');
+    }
+
+    getStatusesList() {
+        return this._buildMergedList(this._getDefaultStatuses(), 'wwtp_cert_statuses', 'status');
+    }
+
+    populateDropdowns(selected = {}) {
+        const categories = this.getCategoriesList();
+        const awards = this.getAwardLevelsList();
+        const statuses = this.getStatusesList();
+
+        const fillSelect = (elId, list, desiredVal, options = {}) => {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            const prevVal = desiredVal !== undefined ? desiredVal : el.value;
+            const extraPrefix = options.prefixOptions || [];
+            const labelMap = options.labelMap || {};
+            const merged = [...list];
+            if (desiredVal && desiredVal !== 'all' && desiredVal !== 'valid_all' && !merged.includes(desiredVal)) {
+                merged.push(desiredVal);
+            }
+            const optsHtml = [
+                ...extraPrefix.map(p => `<option value="${this._esc(p.value)}">${this._esc(p.label)}</option>`),
+                ...merged.map(v => `<option value="${this._esc(v)}">${this._esc(labelMap[v] || v)}</option>`)
+            ].join('');
+            el.innerHTML = optsHtml;
+            if (prevVal && Array.from(el.options).some(o => o.value === prevVal)) {
+                el.value = prevVal;
+            } else if (el.options.length > 0) {
+                el.selectedIndex = 0;
+            }
+        };
+
+        fillSelect('cert-form-category', categories, selected.category);
+        fillSelect('filter-cert-category', categories, undefined, {
+            prefixOptions: [{ value: 'all', label: 'ทุกประเภทใบประกาศ' }]
+        });
+
+        fillSelect('cert-form-award-level', awards, selected.award_level);
+
+        fillSelect('cert-form-status', statuses, selected.status, {
+            labelMap: { 'ไม่มีวันหมดอายุ': 'ไม่มีวันหมดอายุ (ตลอดชีพ)' }
+        });
+        fillSelect('filter-cert-status', statuses, undefined, {
+            prefixOptions: [
+                { value: 'all', label: 'ทุกสถานะ' },
+                { value: 'valid_all', label: 'ใช้งานได้ทั้งหมด' }
+            ],
+            labelMap: { 'ใกล้หมดอายุ': 'ใกล้หมดอายุ (≤60 วัน)' }
+        });
+    }
+
+    async promptAddCustomOption({ storageKey, selectId, fieldKey, title, inputLabel, placeholder, confirmColor }) {
+        const { value: newVal } = await Swal.fire({
+            title,
+            input: 'text',
+            inputLabel,
+            inputPlaceholder: placeholder,
+            showCancelButton: true,
+            confirmButtonText: 'เพิ่มรายการ',
+            cancelButtonText: 'ยกเลิก',
+            confirmButtonColor: confirmColor || '#f59e0b',
+            cancelButtonColor: '#334155',
+            background: '#0c1322',
+            color: '#f8fafc',
+            allowOutsideClick: false,
+            inputValidator: (v) => {
+                if (!v || !v.trim()) return 'กรุณาระบุข้อความก่อนบันทึก';
+                return null;
+            }
+        });
+        if (!newVal) return null;
+        const clean = newVal.trim();
+        this._saveCustomOption(storageKey, clean);
+        const selArg = {};
+        if (fieldKey) selArg[fieldKey] = clean;
+        this.populateDropdowns(selArg);
+        const selEl = document.getElementById(selectId);
+        if (selEl) selEl.value = clean;
+        const modal = document.getElementById('modal-certificate');
+        if (modal) modal.dataset.formDirty = '1';
+        Swal.fire({
+            icon: 'success',
+            title: `เพิ่ม "${clean}" เรียบร้อย`,
+            timer: 1300,
+            showConfirmButton: false,
+            toast: true,
+            position: 'top-end'
+        });
+        return clean;
+    }
+
+    promptAddCategory() {
+        return this.promptAddCustomOption({
+            storageKey: 'wwtp_cert_categories',
+            selectId: 'cert-form-category',
+            fieldKey: 'category',
+            title: 'เพิ่มประเภทใบประกาศใหม่',
+            inputLabel: 'ระบุชื่อประเภทใบประกาศ / เกียรติบัตร',
+            placeholder: 'เช่น ใบรับรองมาตรฐาน HA / ISO 14001 / รางวัล Carbon Footprint',
+            confirmColor: '#f59e0b'
+        });
+    }
+
+    promptAddAwardLevel() {
+        return this.promptAddCustomOption({
+            storageKey: 'wwtp_cert_award_levels',
+            selectId: 'cert-form-award-level',
+            fieldKey: 'award_level',
+            title: 'เพิ่มระดับรางวัล / ผลการประเมินใหม่',
+            inputLabel: 'ระบุชื่อระดับรางวัล หรือผลการประเมิน',
+            placeholder: 'เช่น ระดับเพชร (Diamond) / ดีเด่นระดับประเทศ / ผ่านเกณฑ์ 100%',
+            confirmColor: '#06b6d4'
+        });
+    }
+
+    promptAddStatus() {
+        return this.promptAddCustomOption({
+            storageKey: 'wwtp_cert_statuses',
+            selectId: 'cert-form-status',
+            fieldKey: 'status',
+            title: 'เพิ่มสถานะใบประกาศใหม่',
+            inputLabel: 'ระบุชื่อสถานะใบประกาศ',
+            placeholder: 'เช่น รอการรับรอง / ต่ออายุแล้ว / ยกเลิกใบรับรอง',
+            confirmColor: '#10b981'
+        });
+    }
+
+    updateDatePreviews() {
+        const issueEl = document.getElementById('cert-form-issue-date');
+        const expEl = document.getElementById('cert-form-expiry-date');
+        const issuePreview = document.getElementById('cert-issue-thai-preview');
+        const expPreview = document.getElementById('cert-expiry-thai-preview');
+
+        const issueVal = (issueEl?.value || '').trim();
+        const expVal = (expEl?.value || '').trim();
+
+        if (issuePreview) {
+            if (issueVal) {
+                const th = this._formatDateLongTH(issueVal);
+                issuePreview.className = 'text-[11px] text-emerald-300/90 mt-1 font-medium';
+                issuePreview.innerHTML = `<i class="fa-regular fa-calendar mr-1"></i>พ.ศ.: ${this._esc(th || issueVal)}`;
+            } else {
+                issuePreview.className = 'text-[11px] text-slate-500 mt-1';
+                issuePreview.innerHTML = 'กรุณาระบุวันที่ออกใบประกาศ';
+            }
+        }
+
+        if (expPreview) {
+            if (!expVal) {
+                expPreview.className = 'text-[11px] text-cyan-300/90 mt-1 font-medium';
+                expPreview.innerHTML = '<i class="fa-solid fa-infinity mr-1"></i>ตลอดชีพ (ไม่มีวันหมดอายุ)';
+            } else {
+                const th = this._formatDateLongTH(expVal);
+                const daysLeft = this.getDaysUntilExpiry(expVal);
+                if (issueVal && expVal < issueVal) {
+                    expPreview.className = 'text-[11px] text-rose-400 mt-1 font-semibold';
+                    expPreview.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i>วันหมดอายุต้องไม่น้อยกว่าวันที่ออก (${this._esc(th || expVal)})`;
+                } else if (daysLeft !== null && daysLeft < 0) {
+                    expPreview.className = 'text-[11px] text-rose-400 mt-1 font-medium';
+                    expPreview.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i>พ.ศ.: ${this._esc(th || expVal)} (หมดอายุแล้ว ${Math.abs(daysLeft).toLocaleString('th-TH')} วัน)`;
+                } else if (daysLeft !== null && daysLeft <= 60) {
+                    expPreview.className = 'text-[11px] text-amber-300 mt-1 font-medium';
+                    expPreview.innerHTML = `<i class="fa-solid fa-clock mr-1"></i>พ.ศ.: ${this._esc(th || expVal)} (${daysLeft === 0 ? 'หมดอายุวันนี้' : `ใกล้หมดอายุใน ${daysLeft.toLocaleString('th-TH')} วัน`})`;
+                } else {
+                    const suffix = daysLeft !== null ? ` (เหลืออีก ${daysLeft.toLocaleString('th-TH')} วัน)` : '';
+                    expPreview.className = 'text-[11px] text-cyan-300/90 mt-1 font-medium';
+                    expPreview.innerHTML = `<i class="fa-regular fa-calendar-check mr-1"></i>พ.ศ.: ${this._esc(th || expVal)}${suffix}`;
+                }
+            }
+        }
+    }
+
+    setExpiryYearsFromIssue(years) {
+        const nYears = parseInt(years, 10);
+        if (isNaN(nYears) || nYears <= 0) return;
+        const issueEl = document.getElementById('cert-form-issue-date');
+        const expEl = document.getElementById('cert-form-expiry-date');
+        if (!expEl) return;
+
+        let baseIso = (issueEl?.value || '').trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(baseIso)) {
+            baseIso = this._todayISO();
+            if (issueEl) issueEl.value = baseIso;
+        }
+        const [y, m, d] = baseIso.split('-').map(n => parseInt(n, 10));
+        const targetYear = y + nYears;
+        const maxDayInMonth = new Date(targetYear, m, 0).getDate();
+        const clampedDay = Math.min(d, maxDayInMonth);
+        const pad = (num) => String(num).padStart(2, '0');
+        expEl.value = `${targetYear}-${pad(m)}-${pad(clampedDay)}`;
+
+        const statusEl = document.getElementById('cert-form-status');
+        if (statusEl && this.isAutoStatus(statusEl.value)) {
+            statusEl.value = this.computeStatusFromExpiry(expEl.value, statusEl.value);
+        }
+        this.updateDatePreviews();
+        const modal = document.getElementById('modal-certificate');
+        if (modal) modal.dataset.formDirty = '1';
+    }
+
+    isAutoStatus(status) {
+        const s = String(status || '').trim();
+        return s === '' || s === 'มีผลบังคับใช้' || s === 'ไม่มีวันหมดอายุ' || s === 'ใกล้หมดอายุ' || s === 'หมดอายุแล้ว';
+    }
+
     computeStatusFromExpiry(expiryDateStr, currentStatus = '') {
+        const cleanCurrent = String(currentStatus || '').trim();
+        if (cleanCurrent && !this.isAutoStatus(cleanCurrent)) {
+            return cleanCurrent;
+        }
         const exp = String(expiryDateStr || '').trim().slice(0, 10);
         if (!exp) {
-            return currentStatus === 'มีผลบังคับใช้' ? 'มีผลบังคับใช้' : 'ไม่มีวันหมดอายุ';
+            return cleanCurrent === 'มีผลบังคับใช้' ? 'มีผลบังคับใช้' : 'ไม่มีวันหมดอายุ';
         }
         const todayIso = this._todayISO();
         const todayMs = new Date(`${todayIso}T00:00:00`).getTime();
         const expMs = new Date(`${exp}T00:00:00`).getTime();
-        if (isNaN(expMs) || isNaN(todayMs)) return currentStatus || 'มีผลบังคับใช้';
+        if (isNaN(expMs) || isNaN(todayMs)) return cleanCurrent || 'มีผลบังคับใช้';
         const diffDays = Math.ceil((expMs - todayMs) / (1000 * 60 * 60 * 24));
         if (diffDays < 0) return 'หมดอายุแล้ว';
         if (diffDays <= 60) return 'ใกล้หมดอายุ';
@@ -39034,10 +39528,14 @@ class CertificatesModule {
 
     getEffectiveStatus(item) {
         if (!item) return 'มีผลบังคับใช้';
-        if (item.expiry_date && String(item.expiry_date).trim()) {
-            return this.computeStatusFromExpiry(item.expiry_date, item.status);
+        const rawStatus = String(item.status || '').trim();
+        if (rawStatus && !this.isAutoStatus(rawStatus)) {
+            return rawStatus;
         }
-        return item.status || 'ไม่มีวันหมดอายุ';
+        if (item.expiry_date && String(item.expiry_date).trim()) {
+            return this.computeStatusFromExpiry(item.expiry_date, rawStatus);
+        }
+        return rawStatus || 'ไม่มีวันหมดอายุ';
     }
 
     getStatusBadgeHtml(item) {
@@ -39053,11 +39551,18 @@ class CertificatesModule {
         if (status === 'ไม่มีวันหมดอายุ') {
             return `<span class="badge badge-info text-[11px] whitespace-nowrap"><i class="fa-solid fa-infinity"></i> ไม่มีวันหมดอายุ</span>`;
         }
-        return `<span class="badge badge-success text-[11px] whitespace-nowrap"><i class="fa-solid fa-circle-check"></i> มีผลบังคับใช้</span>`;
+        if (status === 'มีผลบังคับใช้') {
+            return `<span class="badge badge-success text-[11px] whitespace-nowrap"><i class="fa-solid fa-circle-check"></i> มีผลบังคับใช้</span>`;
+        }
+        if (status === 'อยู่ระหว่างดำเนินการต่ออายุ') {
+            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 whitespace-nowrap"><i class="fa-solid fa-arrows-rotate"></i> ${this._esc(status)}</span>`;
+        }
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/20 border border-purple-400/40 text-purple-300 whitespace-nowrap"><i class="fa-solid fa-tag"></i> ${this._esc(status)}</span>`;
     }
 
     async init() {
         this.bindEvents();
+        this.populateDropdowns();
         await this.loadData();
     }
 
@@ -39079,16 +39584,70 @@ class CertificatesModule {
             });
         }
 
-        // Auto-compute status when expiry date changes
-        const expiryInput = document.getElementById('cert-form-expiry-date');
-        if (expiryInput) {
-            expiryInput.addEventListener('change', () => {
-                const statusEl = document.getElementById('cert-form-status');
-                if (statusEl) {
-                    statusEl.value = this.computeStatusFromExpiry(expiryInput.value);
-                }
+        // Quick-add buttons for Category, Award Level, Status
+        ['btn-quick-add-cert-cat', 'btn-quick-add-cert-cat-icon'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('click', () => this.promptAddCategory());
+        });
+        ['btn-quick-add-cert-award', 'btn-quick-add-cert-award-icon'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('click', () => this.promptAddAwardLevel());
+        });
+        ['btn-quick-add-cert-status', 'btn-quick-add-cert-status-icon'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('click', () => this.promptAddStatus());
+        });
+
+        // Issue date & Expiry date quick helpers + Thai Buddhist Era previews
+        const issueInput = document.getElementById('cert-form-issue-date');
+        if (issueInput) {
+            ['change', 'input'].forEach(evt => {
+                issueInput.addEventListener(evt, () => this.updateDatePreviews());
             });
         }
+
+        const btnIssueToday = document.getElementById('btn-cert-issue-today');
+        if (btnIssueToday) {
+            btnIssueToday.addEventListener('click', () => {
+                if (issueInput) issueInput.value = this._todayISO();
+                this.updateDatePreviews();
+                const modal = document.getElementById('modal-certificate');
+                if (modal) modal.dataset.formDirty = '1';
+            });
+        }
+
+        const expiryInput = document.getElementById('cert-form-expiry-date');
+        if (expiryInput) {
+            const onExpiryChange = () => {
+                const statusEl = document.getElementById('cert-form-status');
+                if (statusEl && this.isAutoStatus(statusEl.value)) {
+                    statusEl.value = this.computeStatusFromExpiry(expiryInput.value, statusEl.value);
+                }
+                this.updateDatePreviews();
+            };
+            expiryInput.addEventListener('change', onExpiryChange);
+            expiryInput.addEventListener('input', onExpiryChange);
+        }
+
+        const btnExpiryClear = document.getElementById('btn-cert-expiry-clear');
+        if (btnExpiryClear) {
+            btnExpiryClear.addEventListener('click', () => {
+                if (expiryInput) expiryInput.value = '';
+                const statusEl = document.getElementById('cert-form-status');
+                if (statusEl && this.isAutoStatus(statusEl.value)) {
+                    statusEl.value = 'ไม่มีวันหมดอายุ';
+                }
+                this.updateDatePreviews();
+                const modal = document.getElementById('modal-certificate');
+                if (modal) modal.dataset.formDirty = '1';
+            });
+        }
+
+        document.querySelectorAll('.btn-cert-duration[data-years]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                this.setExpiryYearsFromIssue(btn.getAttribute('data-years'));
+            });
+        });
 
         // Filter bindings
         const pageSizeEl = document.getElementById('filter-cert-page-size');
@@ -39213,6 +39772,7 @@ class CertificatesModule {
         this.items = await window.DataStore.getAll('certificates', { orderBy: 'issue_date', ascending: false }) || [];
         const badge = document.getElementById('cert-total-count-badge');
         if (badge) badge.textContent = this.items.length.toLocaleString('th-TH');
+        this.populateDropdowns();
         this.populateYearFilter();
         this.applyFilters();
     }
@@ -39389,7 +39949,7 @@ class CertificatesModule {
                     </td>
                     <td class="text-xs text-slate-300">${this._esc(item.issuing_org || '-')}</td>
                     <td class="text-xs">
-                        <div class="mb-1">${this.getStatusBadgeHtml(item)}</div>
+                        <div class="mb-1 flex items-center gap-1 flex-wrap">${this.getStatusBadgeHtml(item)}${item._pendingSync ? `<button type="button" onclick="window.CertificatesModule.retryPendingSync()" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] hover:bg-amber-500/30 cursor-pointer" title="คลิกเพื่อลองซิงค์ขึ้น Supabase Cloud อีกครั้ง"><i class="fa-solid fa-cloud-arrow-up"></i> รอซิงค์</button>` : ''}</div>
                         <div class="text-[10px] font-mono text-slate-400">
                             ${item.expiry_date ? `หมดอายุ: ${this._formatDateTH(item.expiry_date)}` : 'ตลอดชีพ / ไม่มีวันหมดอายุ'}
                         </div>
@@ -39441,9 +40001,16 @@ class CertificatesModule {
     }
 
     openAddModal() {
+        this.bindEvents();
         this.editingId = null;
         const form = document.getElementById('form-certificate');
         if (form) form.reset();
+
+        this.populateDropdowns({
+            category: 'ใบประกาศมาตรฐาน GREEN & CLEAN Hospital',
+            award_level: 'ระดับดีมาก',
+            status: 'มีผลบังคับใช้'
+        });
 
         const titleEl = document.getElementById('modal-certificate-title');
         if (titleEl) {
@@ -39452,6 +40019,9 @@ class CertificatesModule {
 
         const issueEl = document.getElementById('cert-form-issue-date');
         if (issueEl) issueEl.value = this._todayISO();
+
+        const expiryEl = document.getElementById('cert-form-expiry-date');
+        if (expiryEl) expiryEl.value = '';
 
         const recEl = document.getElementById('cert-form-recipient');
         if (recEl) recEl.value = 'โรงพยาบาล ๕๐ พรรษา มหาวชิราลงกรณ';
@@ -39470,14 +40040,23 @@ class CertificatesModule {
             window.AttachmentManager.resetDropzone('cert', true, false);
         }
 
+        this.updateDatePreviews();
         window.App.openModal('modal-certificate');
     }
 
     openEditModal(id) {
+        this.bindEvents();
         const item = this.items.find(x => String(x.id) === String(id));
         if (!item) return;
 
         this.editingId = item.id;
+        const effectiveStatus = this.getEffectiveStatus(item);
+        this.populateDropdowns({
+            category: item.category || 'ใบประกาศมาตรฐาน GREEN & CLEAN Hospital',
+            award_level: item.award_level || 'ระดับดีมาก',
+            status: effectiveStatus
+        });
+
         const titleEl = document.getElementById('modal-certificate-title');
         if (titleEl) {
             titleEl.innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-400"></i> แก้ไขข้อมูลเอกสารใบประกาศ';
@@ -39504,7 +40083,7 @@ class CertificatesModule {
         setVal('cert-form-issue-date', item.issue_date ? String(item.issue_date).slice(0, 10) : this._todayISO());
         setVal('cert-form-expiry-date', item.expiry_date ? String(item.expiry_date).slice(0, 10) : '');
         setVal('cert-form-award-level', item.award_level || 'ระดับดีมาก');
-        setVal('cert-form-status', this.getEffectiveStatus(item));
+        setVal('cert-form-status', effectiveStatus);
         setVal('cert-form-size', item.file_size || '');
         setVal('cert-form-recorded-by', item.recorded_by || '');
         setVal('cert-form-notes', item.notes || '');
@@ -39517,6 +40096,7 @@ class CertificatesModule {
             }
         }
 
+        this.updateDatePreviews();
         window.App.openModal('modal-certificate');
     }
 
@@ -39531,6 +40111,10 @@ class CertificatesModule {
         }
 
         const expiryDateRaw = (document.getElementById('cert-form-expiry-date')?.value || '').trim();
+        if (expiryDateRaw && expiryDateRaw < issueDate) {
+            Swal.fire({ icon: 'warning', title: 'วันที่ไม่ถูกต้อง', text: 'วันหมดอายุต้องไม่น้อยกว่าวันที่ออกใบประกาศ' });
+            return;
+        }
         const fileUrl = window.AttachmentManager
             ? window.AttachmentManager.getDropzoneValue('cert')
             : (document.getElementById('cert-form-url')?.value || '').trim();
@@ -39584,15 +40168,18 @@ class CertificatesModule {
                     position: 'top-end'
                 });
             } else if (res && res.error) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'บันทึกไว้ในเครื่องแล้ว (รอสร้างตารางบน Supabase)',
-                    html: `<div class="text-xs text-left space-y-1.5">
-                        <p>บันทึกข้อมูลในเครื่องเรียบร้อยแล้ว แต่ Supabase แจ้งว่า: <code class="text-amber-300">${this._esc(res.error)}</code></p>
-                        <p class="text-slate-300">กรุณารันคำสั่ง SQL สร้างตาราง <code>certificates</code> ใน Supabase SQL Editor เพื่อซิงค์ขึ้น Cloud 100%</p>
-                    </div>`,
-                    confirmButtonColor: '#10b981'
-                });
+                if (window.App && typeof window.App.showSupabaseSaveWarning === 'function') {
+                    window.App.showSupabaseSaveWarning('certificates', res.error);
+                } else {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'บันทึกไว้ในเครื่องแล้ว (รอปลดล็อกสิทธิ์ Supabase)',
+                        text: res.error,
+                        confirmButtonColor: '#10b981',
+                        background: '#0c1322',
+                        color: '#f8fafc'
+                    });
+                }
             } else {
                 Swal.fire({
                     icon: 'success',
@@ -39612,6 +40199,16 @@ class CertificatesModule {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = origHtml || '<i class="fa-solid fa-floppy-disk"></i> บันทึกใบประกาศ';
             }
+        }
+    }
+
+    async retryPendingSync() {
+        if (!window.DataStore || typeof window.DataStore.syncPendingRows !== 'function') return;
+        const result = await window.DataStore.syncPendingRows('certificates', true);
+        if (result && result.synced > 0) {
+            await this.loadData();
+        } else if (result && result.error && window.App && typeof window.App.showSupabaseSaveWarning === 'function') {
+            window.App.showSupabaseSaveWarning('certificates', result.error);
         }
     }
 
@@ -43121,27 +43718,36 @@ class AppController {
 
             this.navigationHistory = [];
 
-            // ติดตามการเปลี่ยน URL Hash เพื่อเปลี่ยนหน้าอัตโนมัติ
+            // ติดตามการเปลี่ยน URL Hash เพื่อเปลี่ยนหน้าอัตโนมัติ (ห้ามปิดฟอร์มที่ผู้ใช้กำลังกรอกข้อมูลอยู่)
             window.addEventListener('hashchange', () => {
                 const hash = (window.location.hash || '').replace(/^#/, '');
+                const activeFormModal = document.querySelector('.modal-overlay.active form');
+                if (activeFormModal) {
+                    try {
+                        window.history.replaceState({ route: this.currentRoute }, '', '#' + this.currentRoute);
+                    } catch (e) {}
+                    return;
+                }
                 if (hash && hash !== this.currentRoute) {
                     this.navigateTo(hash, false);
                 }
             });
 
-            // ดักจับการกดปุ่ม Back / Gesture บนโทรศัพท์มือถือ เพื่อป้องกันการปิดหน้าต่างเว็บโดยไม่ตั้งใจ
+            // ดักจับการกดปุ่ม Back / Gesture บนโทรศัพท์มือถือ/ทัชแพด เพื่อป้องกันการเด้งออกจากหน้าต่างลงข้อมูลโดยไม่ตั้งใจ
             window.addEventListener('popstate', (event) => {
-                // 1. ถ้ามี Modal กำลังเปิดอยู่ ให้ปิด Modal และคงอยู่ในหน้าเดิม
+                // 1. ถ้ามี Modal กำลังเปิดอยู่
                 const activeModal = document.querySelector('.modal-overlay.active, .modal.active, #modal-auto-generator.active');
                 if (activeModal || document.body.classList.contains('modal-open')) {
-                    if (window.closeAutoRecordModal && document.getElementById('modal-auto-generator')?.classList.contains('active')) {
-                        window.closeAutoRecordModal();
-                    } else {
-                        this.closeModal();
-                    }
                     try {
                         window.history.pushState({ route: this.currentRoute }, '', '#' + this.currentRoute);
                     } catch(e) {}
+                    // หากเป็น Modal ฟอร์มที่กำลังกรอกข้อมูลอยู่ ไม่ให้เด้งออกอัตโนมัติ (ป้องกันทัชแพด/ปัดข้างพลาด)
+                    const isFormModal = activeModal && (Boolean(activeModal.querySelector('form')) || activeModal.id === 'modal-auto-generator');
+                    if (isFormModal) {
+                        this._nudgeModalDialog(activeModal);
+                        return;
+                    }
+                    this.closeModal();
                     return;
                 }
 
@@ -43355,11 +43961,56 @@ class AppController {
             }
         });
 
+        // ป้องกันการปิดหน้าต่างลงข้อมูลโดยไม่ตั้งใจ:
+        // 1. ติดตามตำแหน่ง mousedown เพื่อกันการลากคลุมข้อความแล้วปล่อยเมาส์นอกกรอบ modal
+        // 2. สำหรับ Modal ที่มีแบบฟอร์มลงข้อมูล (<form>) หรือ Auto-Generator ห้ามปิดจากการคลิกพื้นหลังเด็ดขาด (ต้องกดปุ่ม ยกเลิก หรือ × เท่านั้น)
+        let lastMouseDownTarget = null;
+        document.addEventListener('mousedown', (e) => {
+            lastMouseDownTarget = e.target;
+        }, true);
+
+        // ติดตามการแก้ไขค่าในฟอร์มภายใน Modal (Dirty Tracking)
+        const markModalDirty = (e) => {
+            const modal = e.target && e.target.closest ? e.target.closest('.modal-overlay.active') : null;
+            if (modal && modal.querySelector('form')) {
+                modal.dataset.formDirty = '1';
+            }
+        };
+        document.addEventListener('input', markModalDirty, true);
+        document.addEventListener('change', markModalDirty, true);
+
         // ปุ่มปิด Modal ทุกตัว (ปุ่ม X และปุ่มยกเลิก) และ Event Delegation สำหรับปิด Modal ทั่วทั้งระบบ
         document.addEventListener('click', (e) => {
             const closeBtn = e.target.closest('.modal-close, [data-modal-close], [data-dismiss="modal"]');
             if (closeBtn) {
+                e.preventDefault();
                 const modal = closeBtn.closest('.modal-overlay');
+                if (modal && modal.id === 'modal-auto-generator' && typeof window.closeAutoRecordModal === 'function') {
+                    window.closeAutoRecordModal();
+                    return;
+                }
+                const skipConfirmIds = ['modal-settings', 'modal-automation-settings', 'modal-document-preview', 'modal-auto-generator'];
+                if (modal && modal.dataset.formDirty === '1' && modal.querySelector('form') && !skipConfirmIds.includes(modal.id) && typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'ยังไม่ได้บันทึกข้อมูล',
+                        text: 'คุณได้กรอกข้อมูลบางส่วนไว้แล้ว ต้องการปิดหน้าต่างนี้โดยไม่บันทึกหรือไม่?',
+                        showCancelButton: true,
+                        confirmButtonText: 'ปิดโดยไม่บันทึก',
+                        cancelButtonText: 'กลับไปกรอกข้อมูลต่อ',
+                        confirmButtonColor: '#e11d48',
+                        cancelButtonColor: '#10b981',
+                        reverseButtons: true,
+                        allowOutsideClick: false,
+                        background: '#0c1322',
+                        color: '#f8fafc'
+                    }).then((res) => {
+                        if (res.isConfirmed) {
+                            this.closeModal(modal.id);
+                        }
+                    });
+                    return;
+                }
                 if (modal) {
                     this.closeModal(modal.id);
                 } else {
@@ -43368,14 +44019,61 @@ class AppController {
                 return;
             }
             if (e.target.classList && e.target.classList.contains('modal-overlay')) {
+                // หากมี SweetAlert2 เปิดอยู่ด้านบน ห้ามยุ่งกับ Modal ด้านล่าง
+                if (document.querySelector('.swal2-container')) return;
+                // หากเป็นการลากเมาส์จากด้านในออกมาปล่อยข้างนอก (เช่น ลากคลุมข้อความ) ห้ามปิด
+                if (lastMouseDownTarget !== e.target) return;
+                // หากเป็น Modal ฟอร์มบันทึกข้อมูล (<form>) หรือ Auto-Generator ห้ามปิดจากการคลิกนอกกรอบ (Static Backdrop)
+                const isFormModal = Boolean(e.target.querySelector('form')) || e.target.id === 'modal-auto-generator';
+                if (isFormModal) {
+                    this._nudgeModalDialog(e.target);
+                    return;
+                }
                 this.closeModal(e.target.id);
             }
         });
 
-        // กดปุ่ม ESC (Escape) เพื่อปิด Modal ทุกตัวและปลดล็อกหน้าจอตลอดเวลา
+        // ป้องกันปุ่ม ESC และปุ่ม Enter ทำให้ฟอร์มลงข้อมูลเด้งออก/บันทึกก่อนกรอกเสร็จ
         document.addEventListener('keydown', (e) => {
+            // 1. ปุ่ม Escape:
             if (e.key === 'Escape' || e.key === 'Esc') {
-                this.closeModal();
+                // ถ้ามี SweetAlert2 เปิดอยู่ ให้ Swal จัดการเอง ห้ามปิด Modal หลักด้านล่าง
+                if (document.querySelector('.swal2-container')) return;
+
+                const activeOverlays = Array.from(document.querySelectorAll('.modal-overlay.active'));
+                if (activeOverlays.length === 0) return;
+                const topModal = activeOverlays[activeOverlays.length - 1];
+                const isFormModal = Boolean(topModal.querySelector('form')) || topModal.id === 'modal-auto-generator';
+                // ห้ามปิด Modal ฟอร์มลงข้อมูลด้วยปุ่ม Escape (ป้องกันเด้งออกเวลาปิดปฏิทิน/Dropdown หรือกดพลาด)
+                if (isFormModal) {
+                    e.preventDefault();
+                    this._nudgeModalDialog(topModal);
+                    return;
+                }
+                this.closeModal(topModal.id);
+                return;
+            }
+
+            // 2. ปุ่ม Enter ภายในฟอร์ม Modal: ห้ามส่งฟอร์มและปิดหน้าต่างก่อนกรอกครบ ให้เลื่อนโฟกัสไปช่องถัดไปแทน
+            if (e.key === 'Enter' && !e.isComposing) {
+                const target = e.target;
+                if (!target || !target.closest) return;
+                const activeForm = target.closest('.modal-overlay.active form');
+                if (!activeForm) return;
+                const tag = (target.tagName || '').toUpperCase();
+                const type = (target.type || '').toLowerCase();
+                if (tag === 'TEXTAREA' || tag === 'BUTTON' || type === 'submit' || type === 'button' || type === 'reset') {
+                    return;
+                }
+                if (tag === 'INPUT' || tag === 'SELECT') {
+                    e.preventDefault();
+                    const focusables = Array.from(activeForm.querySelectorAll('input:not([type="hidden"]):not([disabled]):not([readonly]), select:not([disabled]), textarea:not([disabled])'))
+                        .filter(el => el.offsetParent !== null);
+                    const idx = focusables.indexOf(target);
+                    if (idx >= 0 && idx + 1 < focusables.length) {
+                        focusables[idx + 1].focus();
+                    }
+                }
             }
         });
 
@@ -43522,6 +44220,14 @@ class AppController {
     }
 
     async navigateTo(routeId, pushHistory = true) {
+        // ป้องกันการเรียกซ้ำในเสี้ยววินาทีเดียวกัน (เช่น จาก Event ซ้อนกัน)
+        const nowTs = Date.now();
+        if (this._lastNavRoute === routeId && (nowTs - (this._lastNavTime || 0)) < 180) {
+            return;
+        }
+        this._lastNavRoute = routeId;
+        this._lastNavTime = nowTs;
+
         // RBAC Guard: ผู้ใช้งานทั่วไป (User) ห้ามเข้าถึงหน้า จัดการผู้ใช้ & สิทธิ์ และ สำรองข้อมูล
         const isAdmin = window.AuthService ? window.AuthService.isAdmin() : false;
         if (!isAdmin && (routeId === 'users-admin' || routeId === 'backup-restore')) {
@@ -43539,8 +44245,10 @@ class AppController {
             routeId = 'dashboard';
         }
 
-        // ปิด Modal ทุกตัวและปลดล็อกหน้าจอเสมอเมื่อสลับหน้า
-        this.closeModal();
+        // ปิด Modal เฉพาะเมื่อสลับไปยังหน้าอื่นจริงๆ (ป้องกันการปิดฟอร์มที่กำลังกรอกอยู่หากอยู่หน้าเดิม)
+        if (routeId !== this.currentRoute) {
+            this.closeModal();
+        }
 
         // บันทึกประวัติการเข้าชม (Navigation History) สำหรับปุ่มย้อนกลับและการใช้งานบนมือถือ
         if (!this.navigationHistory) this.navigationHistory = [];
@@ -43950,9 +44658,20 @@ class AppController {
         window._currentTopAction = cfg.action;
     }
 
+    _nudgeModalDialog(modalEl) {
+        if (!modalEl) return;
+        const dlg = modalEl.querySelector('.modal-dialog, .auto-modal-dialog');
+        if (!dlg) return;
+        dlg.classList.remove('modal-static-nudge');
+        void dlg.offsetWidth;
+        dlg.classList.add('modal-static-nudge');
+        setTimeout(() => dlg.classList.remove('modal-static-nudge'), 320);
+    }
+
     openModal(modalId) {
         const modal = document.getElementById(modalId);
         if (modal) {
+            modal.dataset.formDirty = '0';
             modal.style.removeProperty('display');
             modal.style.setProperty('display', 'flex', 'important');
             modal.style.setProperty('z-index', '99999', 'important');
@@ -43988,6 +44707,7 @@ class AppController {
     closeModal(modalId) {
         const hideModalEl = (el) => {
             if (!el) return;
+            el.dataset.formDirty = '0';
             el.classList.remove('active');
             el.style.setProperty('display', 'none', 'important');
             el.style.removeProperty('z-index');
@@ -44677,6 +45397,9 @@ ALTER TABLE IF EXISTS incident_records DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS monthly_reports DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS report_storage DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS treatment_manuals DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS certificates DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS inflow_bed_occupancy DISABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS inflow_basin_volume DISABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS system_logs DISABLE ROW LEVEL SECURITY;
 
 GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;
@@ -44713,6 +45436,52 @@ GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role
         } else {
             fallbackCopy(sqlText);
         }
+    }
+
+    showSupabaseSaveWarning(tableName, errorMsg) {
+        const errStr = String(errorMsg || '');
+        const isRls = /row-level security|42501|permission denied|violates row-level/i.test(errStr);
+        const safeErr = this.escapeHtml ? this.escapeHtml(errStr) : errStr;
+        const safeTable = this.escapeHtml ? this.escapeHtml(tableName || '') : (tableName || '');
+
+        const quickSql = isRls
+            ? `ALTER TABLE IF EXISTS certificates DISABLE ROW LEVEL SECURITY;\nALTER TABLE IF EXISTS inflow_bed_occupancy DISABLE ROW LEVEL SECURITY;\nALTER TABLE IF EXISTS inflow_basin_volume DISABLE ROW LEVEL SECURITY;\nGRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;`
+            : '';
+
+        Swal.fire({
+            icon: 'warning',
+            title: isRls
+                ? 'บันทึกไว้ในเครื่องแล้ว (ติดสิทธิ์ RLS บน Supabase)'
+                : 'บันทึกไว้ในเครื่องแล้ว (รออัปเดตตารางบน Supabase)',
+            html: isRls ? `
+                <div class="text-xs text-left space-y-2.5 text-slate-200">
+                    <p>ข้อมูลถูกบันทึกสำรองไว้ในเครื่องเรียบร้อยแล้ว แต่ Supabase บล็อกการเขียนลงตาราง <code class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">${safeTable}</code> เนื่องจากเปิด Row Level Security (RLS) อยู่</p>
+                    <div class="p-2.5 rounded-lg bg-slate-950 border border-rose-500/30 text-rose-300 font-mono text-[11px] break-words">${safeErr}</div>
+                    <p class="text-emerald-300 font-semibold">วิธีแก้ไข (ทำครั้งเดียว): คัดลอกคำสั่ง SQL ด้านล่างไปวางแล้วกด Run ใน Supabase SQL Editor จากนั้นกดปุ่ม "รีเฟรช" ระบบจะซิงค์ข้อมูลที่ค้างขึ้น Cloud ให้อัตโนมัติ</p>
+                    <pre class="p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-mono text-[10.5px] overflow-x-auto whitespace-pre-wrap select-all">${this.escapeHtml ? this.escapeHtml(quickSql) : quickSql}</pre>
+                </div>
+            ` : `
+                <div class="text-xs text-left space-y-2 text-slate-200">
+                    <p>ข้อมูลถูกบันทึกสำรองไว้ในเครื่องเรียบร้อยแล้ว แต่ Supabase แจ้งว่า:</p>
+                    <div class="p-2.5 rounded-lg bg-slate-950 border border-amber-500/30 text-amber-300 font-mono text-[11px] break-words">${safeErr}</div>
+                    <p class="text-slate-300">กรุณากดคัดลอกคำสั่ง SQL ด้านล่างไปรันใน Supabase SQL Editor เพื่อสร้าง/อัปเดตตาราง <code class="text-cyan-300">${safeTable}</code></p>
+                </div>
+            `,
+            width: '600px',
+            showCancelButton: true,
+            confirmButtonText: isRls ? '<i class="fa-solid fa-copy mr-1"></i> คัดลอก SQL ปลดล็อก RLS' : '<i class="fa-solid fa-copy mr-1"></i> คัดลอก Migration SQL',
+            cancelButtonText: 'ปิดหน้าต่าง',
+            confirmButtonColor: '#10b981',
+            cancelButtonColor: '#334155',
+            background: '#0c1322',
+            color: '#f8fafc',
+            allowOutsideClick: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                if (isRls) this.copyRlsSql();
+                else this.copyMigrationSql();
+            }
+        });
     }
 
     copyMigrationSql() {
